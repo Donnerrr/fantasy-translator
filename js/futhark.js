@@ -34,12 +34,16 @@ export const elderFutharkMap = {
     "ß": {rune: "ᛊᛊ", name: "sōwulō(Sowilō)-sōwulō(Sowilō)", laut: "ss", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes doppelt die Rune für 's' eingesetzt."},
     "sch": {rune: "ᛊᚲᚻ", name: "sōwulō(Sowilō)-kenaz-haglaz", laut: "Zischlaut", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 's', 'c' und 'h' kombiniert."};
 
-export function translateToElderFuthark(text) {
-    let input = text.toLowerCase();
-    let result = "";
 
-    for(let i = 0; i<input.length; i++){
-            for (let i = 0; i < input.length; i++) {
+export function translateToElderFuthark(text) {
+
+    let input = text.toLowerCase();
+
+    let result = "";
+
+
+
+    for (let i = 0; i < input.length; i++) {
 
         if (input.startsWith("sch", i)) {
 
@@ -75,10 +79,11 @@ export function translateToElderFuthark(text) {
 
         }
 
-    }
-    }
+    }
 
-    return result;
+
+
+    return result;
+
 }
-
 
