@@ -7,7 +7,7 @@ export const elderFutharkMap = {
     "k": {rune: "ᚲ", name: "kenaz", laut: "k", meaning: "Kien(Harz der Kiefer) / Kahn"},
     "g": {rune: "ᚷ", name: "gibō(Gebo)", laut: "g", meaning: "Gabe"},
     "w": {rune: "ᚹ", name: "wunjō(Wunjo)", laut: "w", meaning: "Wonne"},
-    "h": {rune: "ᚻ", name: "haglaz", luat: "h", meaning: "Hagel"},
+    "h": {rune: "ᚻ", name: "haglaz", laut: "h", meaning: "Hagel"},
     "n": {rune: "ᚾ", name: "naudiz", laut: "n", meaning: "Not"},
     "i": {rune: "ᛁ", name: "īsan(Isa)", laut: "i", meaning: "Eis"},
     "j": {rune: "ᛃ", name: "jēran(Jera/Jara)", laut: "j", meaning: "(gutes) Jahr"},
@@ -33,48 +33,49 @@ export const elderFutharkMap = {
     "ü": {rune: "ᚢᛖ", name: "ūruz-ehwaz", laut: "ue", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 'o' und 'e' kombiniert."},
     "ß": {rune: "ᛊᛊ", name: "sōwulō(Sowilō)-sōwulō(Sowilō)", laut: "ss", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes doppelt die Rune für 's' eingesetzt."},
     "sch": {rune: "ᛊᚲᚻ", name: "sōwulō(Sowilō)-kenaz-haglaz", laut: "Zischlaut", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 's', 'c' und 'h' kombiniert."};
-}
 
 export function translateToElderFuthark(text) {
     let input = text.toLowerCase();
     let result = "";
 
     for(let i = 0; i<input.length; i++){
-        if(input.startsWith("th", i)){
-            result += elderFutharkMap["th"].rune;
-            i++; 
-        } else {
-            result += elderFutharkMap["t"].rune;
-        }
+            for (let i = 0; i < input.length; i++) {
 
-        else if(input.startsWith("sch", i)){
-            result += elderFutharkMap["sch"].rune;
-            i+=2;
-        }else {
-            result += elderFutharkMap["s"].rune;
-        }
+        if (input.startsWith("sch", i)) {
 
-        else if(input.startsWith("ei", i)){
-            result += elderFutharkMap["ei"].rune;
-            i++;
-        } else {
-            result += elderFutharkMap["e"].rune;
-        }
+            result += elderFutharkMap["sch"].rune;
 
-        else if(input.startsWith("ng", i)) {
-            result += elderFutharkMap["ng"].rune;
-            i++;
-        }else{
-            result += elderFutharkMap["n"].rune;
-        }
+            i += 2;
 
-        else{
-            if (elderFutharkMap[input[i]]){
-                result += elderFutharkMap[input[i]].rune;
-            } else{
-                result += input[i];
-            }       
-        }
+        } else if (input.startsWith("th", i)) {
+
+            result += elderFutharkMap["th"].rune;
+
+            i++;
+
+        } else if (input.startsWith("ei", i)) {
+
+            result += elderFutharkMap["ei"].rune;
+
+            i++;
+
+        } else if (input.startsWith("ng", i)) {
+
+            result += elderFutharkMap["ng"].rune;
+
+            i++;
+
+        } else if (elderFutharkMap[input[i]]) {
+
+            result += elderFutharkMap[input[i]].rune;
+
+        } else {
+
+            result += input[i];
+
+        }
+
+    }
     }
 
     return result;
