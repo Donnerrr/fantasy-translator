@@ -1,24 +1,66 @@
 
 
 
+import { translateToElderFuthark } from "./futhark.js";
 
-import { translateToElderFuthark} from "./futhark.js";
+
 
-const inputText = document.getElementById("inputText");
-const outputText = document.getElementById("outputText");
-const runeDetails = document.getElementById("RuneDescription");
-const languageDescription = document.getElementById("LanguageDescription");
+const inputText = document.getElementById("inputText");
 
-origin.addEventListener("input", () => {
-	const text = inputText.value;
+const outputText = document.getElementById("outputText");
 
-	if(!text.trim()){
-		outputText.textContent = "";
-		runeDetails.innerHTML = "";
-		languageDescription.textContent = "";
-		return;
-	}
+const runeDetails = document.getElementById("runeDetails");
 
-	const {runeText, details, description} = translateToElderFuthark(text);
+const languageDescription = document.getElementById("languageDescription");
+
+
+
+inputText.addEventListener("input", () => {
+
+    const text = inputText.value;
+
+
+
+    if (!text.trim()) {
+
+        outputText.textContent = "";
+
+        runeDetails.replaceChildren();
+
+        languageDescription.textContent = "";
+
+        return;
+
+    }
+
+
+
+    const { runeText, details, description } = translateToElderFuthark(text);
+
+
+
+    outputText.textContent = runeText;
+
+    languageDescription.textContent = description;
+
+
+
+    const list = document.createElement("ul");
+
+
+
+        for (const item of details) {
+
+        const li = document.createElement("li");
+
+        li.textContent = `${item.char} → ${item.rune} (${item.name}, Laut: „${item.laut}“) – ${item.meaning}`;
+
+        list.appendChild(li);
+
+    }
+
+
+
+    runeDetails.replaceChildren(list);
+
 });
-

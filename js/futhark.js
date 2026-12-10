@@ -25,76 +25,120 @@ export const elderFutharkMap = {
     "o": {rune: "ᛟ", name: "ōþalan(Othala)", laut: "o", meaning: "Stammgut, Grundstück"},
     "c": {rune: "ᚲ", name: "kenaz", laut: "k", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes derselben Rune wie 'k' zugewiesen."},
     "q": {rune: "ᚲᚹ", name: "kenaz-wunjō", laut: "kw", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 'k' und 'w' kombiniert."},
-    "v": {rune: "ᚠ", name: "fehu", laut: "f", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes derselben Rune wie 'k' zugewiesen."},
+    "v": {rune: "ᚠ", name: "fehu", laut: "f", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes derselben Rune wie 'f' zugewiesen."},
     "x": {rune: "ᚲᛊ", name: "kenaz-sōwulō", laut: "ks", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 'k' und 's' kombiniert."},
     "y": {rune: "ᛁ", name: "īsan(Isa)", laut: "i", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes derselben Rune wie 'i' zugewiesen."},
     "ä": {rune: "ᚨᛖ", name: "ansuz-ehwaz", laut: "ae", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 'a' und 'e' kombiniert."},
     "ö": {rune: "ᛟᛖ", name: "ōþalan(Othala)-ehwaz", laut: "oe", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 'o' und 'e' kombiniert."},
-    "ü": {rune: "ᚢᛖ", name: "ūruz-ehwaz", laut: "ue", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 'o' und 'e' kombiniert."},
+    "ü": {rune: "ᚢᛖ", name: "ūruz-ehwaz", laut: "ue", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 'u' und 'e' kombiniert."},
     "ß": {rune: "ᛊᛊ", name: "sōwulō(Sowilō)-sōwulō(Sowilō)", laut: "ss", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes doppelt die Rune für 's' eingesetzt."},
     "sch": {rune: "ᛊᚲᚻ", name: "sōwulō(Sowilō)-kenaz-haglaz", laut: "Zischlaut", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 's', 'c' und 'h' kombiniert."}
 };
 
 export const elderFutharkDescription = "Das ältere Futhark ist das älteste bekannte Runenalphabet und umfasst 24 klassische Runen, unterteilt in drei Gruppen ('Ættir').In diesem Übersetzer werden zusätzliche moderne Behelfszuweisungen und Mehrzeichen-Kombinationen wie 'sch', 'th', 'ei' und 'ng' abgebildet.";
-export function translateToElderFuthark(text) {
-
-
-    let input = text.toLowerCase();
-    let result = "";
-    let details = [];
-
-    for (let i = 0; i < input.length; i++) {
-
-          if (input.startsWith("sch", i)) {
-
-            result += elderFutharkMap["sch"].rune;
-            details.push({char: "sch", ...entry});
-            i += 2;
-
-        } else if (input.startsWith("th", i)) {
-
-            result += elderFutharkMap["th"].rune;
-            details.push({char: "th", ...entry});
-            i++;
-
-        } else if (input.startsWith("ei", i)) {
-
-            result += elderFutharkMap["ei"].rune;
-            details.push({char: "ei", ...entry});
-            i++;
-
-        } else if (input.startsWith("ng", i)) {
-
-            result += elderFutharkMap["ng"].rune;
-            details.push({char: "ng", ...entry});
-
-            i++;
-
-        } else if (elderFutharkMap[input[i]]) {
-
-            result += elderFutharkMap[input[i]].rune;
-            details.push({char: entry[i], ...entry});
-
-
-        } else {
-
-            result += input[i];
-
-        }
-
-
-    }
 
 
 
+export const elderFutharkDescription =
 
+    "Das ältere Futhark ist das älteste bekannte Runenalphabet und umfasst 24 klassische Runen, unterteilt in drei Gruppen (Ættir). In diesem Übersetzer werden zusätzlich moderne Behelfszuweisungen und Mehrzeichen-Kombinationen wie „sch“, „th“, „ei“ und „ng“ abgebildet.";
 
-    return {
-        runeText: result,
-        details: details,
-        description: elderFutharkDescription
-    };
+
 
+export function translateToElderFuthark(text) {
+
+    const input = text.toLowerCase();
+
+    let result = "";
+
+    const details = [];
+
+    const seenChars = new Set();
+
+
+
+    function addDetail(char, entry) {
+
+        if (!seenChars.has(char)) {
+
+            seenChars.add(char);
+
+            details.push({ char, ...entry });
+
+        }
+
+    }
+
+
+
+    for (let i = 0; i < input.length; i++) {
+
+        if (input.startsWith("sch", i)) {
+
+            const entry = elderFutharkMap["sch"];
+
+            result += entry.rune;
+
+            addDetail("sch", entry);
+
+            i += 2;
+
+        } else if (input.startsWith("th", i)) {
+
+            const entry = elderFutharkMap["th"];
+
+            result += entry.rune;
+
+            addDetail("th", entry);
+
+            i++;
+
+        } else if (input.startsWith("ei", i)) {
+
+            const entry = elderFutharkMap["ei"];
+
+            result += entry.rune;
+
+            addDetail("ei", entry);
+
+            i++;
+
+        } else if (input.startsWith("ng", i)) {
+
+            const entry = elderFutharkMap["ng"];
+
+            result += entry.rune;
+
+            addDetail("ng", entry);
+
+            i++;
+
+        } else if (elderFutharkMap[input[i]]) {
+
+            const entry = elderFutharkMap[input[i]];
+
+            result += entry.rune;
+
+            addDetail(input[i], entry);
+
+        } else {
+
+            result += input[i];
+
+        }
+
+    }
+
+
+
+    return {
+
+        runeText: result,
+
+        details,
+
+        description: elderFutharkDescription
+
+    };
 
 }
-
