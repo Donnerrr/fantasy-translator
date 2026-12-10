@@ -32,8 +32,8 @@ export const elderFutharkMap = {
     "ö": {rune: "ᛟᛖ", name: "ōþalan(Othala)-ehwaz", laut: "oe", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 'o' und 'e' kombiniert."},
     "ü": {rune: "ᚢᛖ", name: "ūruz-ehwaz", laut: "ue", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 'o' und 'e' kombiniert."},
     "ß": {rune: "ᛊᛊ", name: "sōwulō(Sowilō)-sōwulō(Sowilō)", laut: "ss", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes doppelt die Rune für 's' eingesetzt."},
-    "sch": {rune: "ᛊᚲᚻ", name: "sōwulō(Sowilō)-kenaz-haglaz", laut: "Zischlaut", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 's', 'c' und 'h' kombiniert."};
-}
+    "sch": {rune: "ᛊᚲᚻ", name: "sōwulō(Sowilō)-kenaz-haglaz", laut: "Zischlaut", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 's', 'c' und 'h' kombiniert."}
+};
 
 export function translateToElderFuthark(text) {
 
