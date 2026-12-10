@@ -1,4 +1,4 @@
-window.addEventListener("error", e => { document.getElementById("outputText").textContent = "ERR: " + e.message; }); und window.addEventListener("unhandledrejection", e => { document.getElementById("outputText").textContent = "PROMISE: " + e.reason; });
+
 
 
 
