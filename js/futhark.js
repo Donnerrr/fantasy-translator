@@ -33,57 +33,82 @@ export const elderFutharkMap = {
     "ü": {rune: "ᚢᛖ", name: "ūruz-ehwaz", laut: "ue", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 'o' und 'e' kombiniert."},
     "ß": {rune: "ᛊᛊ", name: "sōwulō(Sowilō)-sōwulō(Sowilō)", laut: "ss", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes doppelt die Rune für 's' eingesetzt."},
     "sch": {rune: "ᛊᚲᚻ", name: "sōwulō(Sowilō)-kenaz-haglaz", laut: "Zischlaut", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 's', 'c' und 'h' kombiniert."};
+}
+
+export function translateToElderFuthark(text) {
 
 
-export function translateToElderFuthark(text) {
+    let input = text.toLowerCase();
 
-    let input = text.toLowerCase();
 
-    let result = "";
+    let result = "";
 
-
 
-    for (let i = 0; i < input.length; i++) {
 
-        if (input.startsWith("sch", i)) {
 
-            result += elderFutharkMap["sch"].rune;
 
-            i += 2;
+    for (let i = 0; i < input.length; i++) {
 
-        } else if (input.startsWith("th", i)) {
 
-            result += elderFutharkMap["th"].rune;
+        if (input.startsWith("sch", i)) {
 
-            i++;
 
-        } else if (input.startsWith("ei", i)) {
+            result += elderFutharkMap["sch"].rune;
 
-            result += elderFutharkMap["ei"].rune;
 
-            i++;
+            i += 2;
 
-        } else if (input.startsWith("ng", i)) {
 
-            result += elderFutharkMap["ng"].rune;
+        } else if (input.startsWith("th", i)) {
 
-            i++;
 
-        } else if (elderFutharkMap[input[i]]) {
+            result += elderFutharkMap["th"].rune;
 
-            result += elderFutharkMap[input[i]].rune;
 
-        } else {
+            i++;
 
-            result += input[i];
 
-        }
+        } else if (input.startsWith("ei", i)) {
 
-    }
 
-
+            result += elderFutharkMap["ei"].rune;
 
-    return result;
+
+            i++;
+
+
+        } else if (input.startsWith("ng", i)) {
+
+
+            result += elderFutharkMap["ng"].rune;
+
+
+            i++;
+
+
+        } else if (elderFutharkMap[input[i]]) {
+
+
+            result += elderFutharkMap[input[i]].rune;
+
+
+        } else {
+
+
+            result += input[i];
+
+
+        }
+
+
+    }
+
+
+
+
+
+    return result;
+
 
 }
 
