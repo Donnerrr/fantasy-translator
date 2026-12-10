@@ -35,110 +35,67 @@ export const elderFutharkMap = {
     "sch": {rune: "ᛊᚲᚻ", name: "sōwulō(Sowilō)-kenaz-haglaz", laut: "Zischlaut", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 's', 'c' und 'h' kombiniert."}
 };
 
-export const elderFutharkDescription = "Das ältere Futhark ist das älteste bekannte Runenalphabet und umfasst 24 klassische Runen, unterteilt in drei Gruppen ('Ættir').In diesem Übersetzer werden zusätzliche moderne Behelfszuweisungen und Mehrzeichen-Kombinationen wie 'sch', 'th', 'ei' und 'ng' abgebildet.";
+export const elderFutharkDescription = "Das ältere Futhark ist das älteste bekannte Runenalphabet und umfasst 24 klassische Runen, unterteilt in drei Gruppen ('Ættir').In diesem Übersetzer werden zusätzliche moderne Behelfszuweisungen und Mehrzeichen-Kombinationen wie 'sch', 'th', 'ei' und 'ng' abgebildet.";
 
 
-
-export const elderFutharkDescription =
-
-    "Das ältere Futhark ist das älteste bekannte Runenalphabet und umfasst 24 klassische Runen, unterteilt in drei Gruppen (Ættir). In diesem Übersetzer werden zusätzlich moderne Behelfszuweisungen und Mehrzeichen-Kombinationen wie „sch“, „th“, „ei“ und „ng“ abgebildet.";
-
-
 
 export function translateToElderFuthark(text) {
 
     const input = text.toLowerCase();
-
     let result = "";
-
-    const details = [];
+    const details = [];
 
     const seenChars = new Set();
 
-
+
 
     function addDetail(char, entry) {
 
         if (!seenChars.has(char)) {
-
-            seenChars.add(char);
-
-            details.push({ char, ...entry });
+            seenChars.add(char);
+            
+            details.push({ char, ...entry });
 
         }
-
     }
-
-
 
     for (let i = 0; i < input.length; i++) {
-
         if (input.startsWith("sch", i)) {
-
             const entry = elderFutharkMap["sch"];
-
             result += entry.rune;
-
             addDetail("sch", entry);
-
-            i += 2;
+            i += 2;
 
         } else if (input.startsWith("th", i)) {
-
-            const entry = elderFutharkMap["th"];
+            const entry = elderFutharkMap["th"];
 
             result += entry.rune;
-
             addDetail("th", entry);
-
             i++;
-
         } else if (input.startsWith("ei", i)) {
-
-            const entry = elderFutharkMap["ei"];
+            const entry = elderFutharkMap["ei"];
 
             result += entry.rune;
-
             addDetail("ei", entry);
-
             i++;
-
         } else if (input.startsWith("ng", i)) {
-
             const entry = elderFutharkMap["ng"];
-
             result += entry.rune;
-
             addDetail("ng", entry);
-
             i++;
-
         } else if (elderFutharkMap[input[i]]) {
-
             const entry = elderFutharkMap[input[i]];
-
             result += entry.rune;
-
             addDetail(input[i], entry);
-
-        } else {
+        } else {
 
             result += input[i];
-
         }
-
     }
-
-
-
     return {
-
         runeText: result,
-
         details,
-
-        description: elderFutharkDescription
-
-    };
+        description: elderFutharkDescription
+    };
 
 }

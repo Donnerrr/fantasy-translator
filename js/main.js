@@ -17,27 +17,19 @@ const languageDescription = document.getElementById("languageDescription");
 
 inputText.addEventListener("input", () => {
 
-    const text = inputText.value;
-
-
+    const text = inputText.value;
 
     if (!text.trim()) {
-
         outputText.textContent = "";
-
         runeDetails.replaceChildren();
-
         languageDescription.textContent = "";
 
-        return;
-
+        return;
     }
 
 
 
     const { runeText, details, description } = translateToElderFuthark(text);
-
-
 
     outputText.textContent = runeText;
 
@@ -47,8 +39,6 @@ inputText.addEventListener("input", () => {
 
     const list = document.createElement("ul");
 
-
-
         for (const item of details) {
 
         const li = document.createElement("li");
@@ -56,10 +46,7 @@ inputText.addEventListener("input", () => {
         li.textContent = `${item.char} → ${item.rune} (${item.name}, Laut: „${item.laut}“) – ${item.meaning}`;
 
         list.appendChild(li);
-
-    }
-
-
+    }
 
     runeDetails.replaceChildren(list);
 
