@@ -35,68 +35,50 @@ export const elderFutharkMap = {
     "sch": {rune: "ᛊᚲᚻ", name: "sōwulō(Sowilō)-kenaz-haglaz", laut: "Zischlaut", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 's', 'c' und 'h' kombiniert."}
 };
 
+export const elderFutharkDescription = "Das ältere Futhark ist das älteste bekannte Runenalphabet und umfasst 24 klassische Runen, unterteilt in drei Gruppen ('Ættir').In diesem Übersetzer werden zusätzliche moderne Behelfszuweisungen und Mehrzeichen-Kombinationen wie 'sch', 'th', 'ei' und 'ng' abgebildet.";
 export function translateToElderFuthark(text) {
 
 
     let input = text.toLowerCase();
-
-
     let result = "";
-
-
-
-
+    let details = [];
 
     for (let i = 0; i < input.length; i++) {
 
-
-        if (input.startsWith("sch", i)) {
-
+          if (input.startsWith("sch", i)) {
 
             result += elderFutharkMap["sch"].rune;
-
-
+            details.push({char: "sch", ...entry});
             i += 2;
-
 
         } else if (input.startsWith("th", i)) {
 
-
             result += elderFutharkMap["th"].rune;
-
-
+            details.push({char: "th", ...entry});
             i++;
-
 
         } else if (input.startsWith("ei", i)) {
 
-
             result += elderFutharkMap["ei"].rune;
-
-
+            details.push({char: "ei", ...entry});
             i++;
-
 
         } else if (input.startsWith("ng", i)) {
 
-
             result += elderFutharkMap["ng"].rune;
-
+            details.push({char: "ng", ...entry});
 
             i++;
 
-
         } else if (elderFutharkMap[input[i]]) {
 
-
             result += elderFutharkMap[input[i]].rune;
+            details.push({char: entry[i], ...entry});
 
 
         } else {
 
-
             result += input[i];
-
 
         }
 
@@ -107,7 +89,11 @@ export function translateToElderFuthark(text) {
 
 
 
-    return result;
+    return {
+        runeText: result,
+        details: details,
+        description: elderFutharkDescription
+    };
 
 
 }
