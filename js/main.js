@@ -22,6 +22,7 @@ function autoResizeTextarea(el) {
 }
 
 inputText.addEventListener("input", () => {
+    autoResizeTextarea(inputText);
     
     const text = inputText.value;
 
