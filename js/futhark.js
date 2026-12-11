@@ -35,7 +35,7 @@ export const elderFutharkMap = {
     "sch": {rune: "ᛊᚲᚻ", name: "sōwulō(Sowilō)-kenaz-haglaz", laut: "Zischlaut", meaning: "Im Originalem älteren Futhark nicht enthalten, aufgrund ähnlichem Wortlautes die Runen für 's', 'c' und 'h' kombiniert."}
 };
 
-export const elderFutharkDescription = "Das ältere Futhark ist das älteste bekannte Runenalphabet und umfasst 24 klassische Runen, unterteilt in drei Gruppen ('Ættir').In diesem Übersetzer werden zusätzliche moderne Behelfszuweisungen und Mehrzeichen-Kombinationen wie 'sch', 'th', 'ei' und 'ng' abgebildet.";
+export const elderFutharkDescription = "Das ältere Futhark ist das älteste bekannte Runenalphabet und umfasst 24 klassische Runen, unterteilt in drei Gruppen ('Ættir'). In diesem Übersetzer werden zusätzliche moderne Behelfszuweisungen und Mehrzeichen-Kombinationen wie 'sch', 'th', 'ei' und 'ng' abgebildet.";
 
 
 
