@@ -108,7 +108,7 @@ textarea:focus {
 }
 
 #languageDescription {
-    margin-top: 1.5rem auto 0;
+    margin: 1.5rem auto 0;
     padding-top: 1rem;
     max-width: 56ch;
     border-top: 1px solid var(--border-stone);
