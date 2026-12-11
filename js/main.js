@@ -13,7 +13,13 @@ const runeDetails = document.getElementById("runeDetails");
 
 const languageDescription = document.getElementById("languageDescription");
 
-
+function autoResizeTextarea(el) {
+
+    el.style.height = "auto";
+
+    el.style.height = `${el.scrollHeight}px`;
+
+}
 
 inputText.addEventListener("input", () => {
     
