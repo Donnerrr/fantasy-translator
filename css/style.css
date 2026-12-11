@@ -8,6 +8,7 @@ body[data-theme="futhark"] {
     --text-muted: #9aa2a8;       /* verwitterter Stein für Nebeninfos */
     --accent: #c89b54;           /* warmes Messing / Gold für Runen & Akzente */
     --border-stone: #323a42;     /* Steinkante */
+    --bg-image: none;
 }
 
 /* Beispiel für ein zweites Sprach-Theme später (z. B. Aurebesh / Sci-Fi) */
@@ -28,7 +29,14 @@ body[data-theme="aurebesh"] {
 body {
     margin: 0;
     padding: 2rem 1rem;
+    min-height: 100vh;
     background-color: var(--bg-page);
+    background-image:
+        linear-gradient(rgba(20, 23, 26, 0.82), rgba(20, 23, 26, 0.88)),
+        var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     color: var(--text-main);
     font-family: system-ui, -apple-system, sans-serif;
     line-height: 1.5;
@@ -67,7 +75,6 @@ textarea:focus {
     padding: 1rem 1.25rem;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-stone);
-    border-left: 4px solid var(--accent);
     border-radius: 8px;
     color: var(--accent);
     font-size: 1.8rem;
@@ -95,7 +102,9 @@ textarea:focus {
 #languageDescription {
     margin-top: 1.5rem;
     padding-top: 1rem;
+    max-width: 56ch;
     border-top: 1px solid var(--border-stone);
     color: var(--text-muted);
     font-size: 0.95rem;
+    text-align: center;
 }
