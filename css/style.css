@@ -66,8 +66,11 @@ textarea {
     border: 1px solid var(--border-stone);
     border-radius: 8px;
     font: inherit;
+    font-size: 3rem;
+    line-height:1.25;
     text-align: center;
-    resize: vertical;
+    resize: none;
+    overflow: hidden;
 }
 
 textarea:focus {
@@ -114,4 +117,8 @@ textarea:focus {
     color: var(--text-muted);
     font-size: 0.95rem;
     text-align: center;
+}
+
+textarea::placeholder {
+    font-size: 1.25rem;
 }
