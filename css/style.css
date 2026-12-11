@@ -59,14 +59,13 @@ h1 {
 
 textarea {
     width: 100%;
-    padding: 0.85rem 1rem;
+    padding: 1rem 1.25rem;
     background-color: var(--bg-input-trans);
     color: var(--text-main);
     border: 1px solid var(--border-stone);
     border-radius: 8px;
     font: inherit;
-    font-size: 3rem;
-    line-height:1rem;
+    font-size: 1.8rem;
     text-align: center;
     resize: none;
     overflow: hidden;
