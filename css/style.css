@@ -101,7 +101,7 @@ textarea:focus {
 
 #runeDetails li {
     padding: 0.65rem 0.9rem;
-    background-color: var(--bg-surface);
+    background-color: var(--bg-surface-trans);
     border: 1px solid var(--border-stone);
     border-radius: 6px;
     text-align: center;
