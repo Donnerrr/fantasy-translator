@@ -15,6 +15,10 @@ function autoResizeTextarea(el) {
   el.style.height = `${el.scrollHeight}px`;
 }
 
+function renderDescription(langData) {
+  languageDescription.textContent = langData.description || "";
+}
+
 inputText.addEventListener("input", () => {
   autoResizeTextarea(inputText);
 
@@ -24,8 +28,7 @@ inputText.addEventListener("input", () => {
     outputText.textContent = "";
 
     runeDetails.replaceChildren();
-
-    languageDescription.textContent = "";
+    renderDescription(elderFuthark);
 
     return;
   }
@@ -37,7 +40,7 @@ inputText.addEventListener("input", () => {
 
   outputText.textContent = runeText;
 
-  languageDescription.textContent = description;
+  renderDescription(elderFuthark);
 
   const list = document.createElement("ul");
 
