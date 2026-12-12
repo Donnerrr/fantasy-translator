@@ -11,6 +11,10 @@ const languageDescription = document.getElementById("languageDescription");
 
 const languageTitle = document.getElementById("languageTitle");
 
+const elderButton = document.getElementById("elderFutharkBtn");
+
+const youngerButton = document.getElementById("youngerFutharkBtn");
+
 function autoResizeTextarea(el) {
   el.style.height = "auto";
 
@@ -20,8 +24,17 @@ function autoResizeTextarea(el) {
 renderTitle(elderFuthark);
 renderDescription(elderFuthark);
 
+elderButton.addEventListener("click", () => {
+  switchLanguage(elderFuthark);
+});
+
+youngerButton.addEventListener("click", () => {
+  switchLanguage(youngerFuthark);
+});
+
 inputText.addEventListener("input", () => {
   autoResizeTextarea(inputText);
+  updateTranslation();
 
   const text = inputText.value;
 
@@ -52,10 +65,19 @@ inputText.addEventListener("input", () => {
   runeDetails.replaceChildren(list);
 });
 
+setLanguage(elderFuthark);
+
 function renderTitle(langData) {
   languageTitle.textContent = langData.title || "";
 }
 
 function renderDescription(langData) {
   languageDescription.textContent = langData.description || "";
+}
+
+function switchLanguage(langData) {
+  currentLanguage = langData;
+  renderTitle(currentLanguage);
+  renderDescription(currentLanguage);
+  updateTranslation();
 }
