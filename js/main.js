@@ -9,16 +9,15 @@ const runeDetails = document.getElementById("runeDetails");
 
 const languageDescription = document.getElementById("languageDescription");
 
+const languageTitle = document.getElementById("languageTitle");
+
 function autoResizeTextarea(el) {
   el.style.height = "auto";
 
   el.style.height = `${el.scrollHeight}px`;
 }
 
-function renderDescription(langData) {
-  languageDescription.textContent = langData.description || "";
-}
-
+renderTitle(elderFuthark);
 renderDescription(elderFuthark);
 
 inputText.addEventListener("input", () => {
@@ -30,15 +29,11 @@ inputText.addEventListener("input", () => {
     outputText.textContent = "";
 
     runeDetails.replaceChildren();
-    renderDescription(elderFuthark);
 
     return;
   }
 
-  const { runeText, details, description } = translateLanguage(
-    text,
-    elderFuthark,
-  );
+  const { runeText, details } = translateLanguage(text, elderFuthark);
 
   outputText.textContent = runeText;
 
@@ -56,3 +51,11 @@ inputText.addEventListener("input", () => {
 
   runeDetails.replaceChildren(list);
 });
+
+function renderTitle(langData) {
+  languageTitle.textContent = langData.title || "";
+}
+
+function renderDescription(langData) {
+  languageDescription.textContent = langData.description || "";
+}

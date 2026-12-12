@@ -144,6 +144,7 @@ const elderFutharkDescription =
   "Das ältere Futhark ist das älteste bekannte Runenalphabet und umfasst 24 klassische Runen, unterteilt in drei Gruppen ('Ættir'). In diesem Übersetzer werden zusätzliche moderne Behelfszuweisungen und Mehrzeichen-Kombinationen wie 'sch', 'th', 'ei' und 'ng' abgebildet.";
 
 export const elderFuthark = {
+  title: "Älteres Futhark",
   map: elderFutharkMap,
   multiChars: ["sch", "th", "ei", "ng"],
   description: elderFutharkDescription,
