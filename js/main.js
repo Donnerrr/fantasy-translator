@@ -3,70 +3,32 @@ import { elderFuthark } from "./elderfuthark.js";
 import { youngerFuthark } from "./youngerFuthark.js";
 
 const inputText = document.getElementById("inputText");
-
 const outputText = document.getElementById("outputText");
-
 const runeDetails = document.getElementById("runeDetails");
-
 const languageDescription = document.getElementById("languageDescription");
-
 const languageTitle = document.getElementById("languageTitle");
-
 const elderButton = document.getElementById("elderFutharkBtn");
-
 const youngerButton = document.getElementById("youngerFutharkBtn");
+
+let currentLanguage = elderFuthark;
 
 function autoResizeTextarea(el) {
   el.style.height = "auto";
-
   el.style.height = `${el.scrollHeight}px`;
 }
 
-renderTitle(elderFuthark);
-renderDescription(elderFuthark);
-
 elderButton.addEventListener("click", () => {
-  switchLanguage(elderFuthark);
+  setLanguage(elderFuthark);
 });
 
 youngerButton.addEventListener("click", () => {
-  switchLanguage(youngerFuthark);
+  setLanguage(youngerFuthark);
 });
 
 inputText.addEventListener("input", () => {
   autoResizeTextarea(inputText);
   updateTranslation();
-
-  const text = inputText.value;
-
-  if (!text.trim()) {
-    outputText.textContent = "";
-
-    runeDetails.replaceChildren();
-
-    return;
-  }
-
-  const { runeText, details } = translateLanguage(text, elderFuthark);
-
-  outputText.textContent = runeText;
-
-  renderDescription(elderFuthark);
-
-  const list = document.createElement("ul");
-
-  for (const item of details) {
-    const li = document.createElement("li");
-
-    li.textContent = `${item.char} → ${item.rune} (${item.name}, Laut: „${item.laut}“) – ${item.meaning}`;
-
-    list.appendChild(li);
-  }
-
-  runeDetails.replaceChildren(list);
 });
-
-setLanguage(elderFuthark);
 
 function renderTitle(langData) {
   languageTitle.textContent = langData.title || "";
@@ -93,7 +55,7 @@ function updateTranslation() {
   const list = document.createElement("ul");
   for (const item of details) {
     const li = document.createElement("li");
-    li.textContent = `${item.char} -> ${item.rune} (${item.name}, Laut: „${item.laut}“) – ${item.meaning}`;
+    li.textContent = `${item.char} → ${item.rune} (${item.name}, Laut: „${item.laut}“) – ${item.meaning}`;
     list.appendChild(li);
   }
   runeDetails.replaceChildren(list);
@@ -105,3 +67,5 @@ function setLanguage(langData) {
   renderDescription(currentLanguage);
   updateTranslation();
 }
+
+setLanguage(elderFuthark);
