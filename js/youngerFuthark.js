@@ -167,4 +167,5 @@ export const youngerFuthark = {
   multiChars: ["sch", "th"],
   description:
     "Das jüngere Futhark ist eine vereinfachte Version des älteren Futharks, das im skandinavischen Raum verwendet wurde. Es umfasst 16 Runen und wurde hauptsächlich in der Wikingerzeit verwendet. In diesem Übersetzer werden zusätzliche moderne Behelfszuweisungen und Mehrzeichen-Kombinationen wie 'sch' und 'th' abgebildet.",
+  theme: "futhark",
 };

@@ -148,4 +148,5 @@ export const elderFuthark = {
   map: elderFutharkMap,
   multiChars: ["sch", "th", "ei", "ng"],
   description: elderFutharkDescription,
+  theme: "futhark",
 };

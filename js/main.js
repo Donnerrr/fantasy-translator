@@ -6,9 +6,9 @@ const inputText = document.getElementById("inputText");
 const outputText = document.getElementById("outputText");
 const runeDetails = document.getElementById("runeDetails");
 const languageDescription = document.getElementById("languageDescription");
-const languageTitle = document.getElementById("languageTitle");
 const elderButton = document.getElementById("elderFutharkBtn");
 const youngerButton = document.getElementById("youngerFutharkBtn");
+const bodyTheme = document.body;
 
 let currentLanguage = elderFuthark;
 
@@ -57,9 +57,15 @@ function updateTranslation() {
   runeDetails.replaceChildren(list);
 }
 
+function renderTheme(langData) {
+  const theme = langData.theme || "futhark";
+  bodyTheme.dataset.theme = theme;
+}
+
 function setLanguage(langData) {
   currentLanguage = langData;
   renderDescription(currentLanguage);
+  renderTheme(currentLanguage);
   updateTranslation();
   elderButton.classList.toggle("is-active", langData === elderFuthark);
   youngerButton.classList.toggle("is-active", langData === youngerFuthark);
