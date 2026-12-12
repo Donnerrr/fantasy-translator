@@ -205,17 +205,17 @@ textarea::placeholder {
     min-height: 2.75rem;
   }
 
-  #languageSubtitle button {
+  #languageSubtitle button,
+  #elderFutharkBtn:not(.is-active),
+  #youngerFutharkBtn:not(.is-active),
+  #languageSubtitle button.is-active {
     position: static;
+    left: auto;
     transform: none;
     font-size: 0.85rem;
     padding: 0.35rem 0.75rem;
     transition:
       color 0.2s ease,
       border-color 0.2s ease;
-  }
-
-  #languageSubtitle button.is-active {
-    transform: none;
   }
 }
