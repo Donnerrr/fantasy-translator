@@ -153,7 +153,7 @@ textarea::placeholder {
   transform: translate(-50%, -50%) scale(0.95);
   appearance: none;
   background: transparent;
-  border: 1px solid transparent;
+  border: 1px solid var(--border-stone);
   color: var(--text-muted);
   padding: 0.4rem 1rem;
   border-radius: 999px;
@@ -181,6 +181,8 @@ textarea::placeholder {
 
 #languageSubtitle button:hover {
   color: var(--text-main);
+  border-color: rgba(230, 226, 216, 0.35);
+}
 }
 
 /* Aktiver Button in der Mitte: nur goldener Rand, helle Schrift, kein goldener Hintergrund */
