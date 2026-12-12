@@ -30,10 +30,6 @@ inputText.addEventListener("input", () => {
   updateTranslation();
 });
 
-function renderTitle(langData) {
-  languageTitle.textContent = langData.title || "";
-}
-
 function renderDescription(langData) {
   languageDescription.textContent = langData.description || "";
 }
@@ -63,7 +59,6 @@ function updateTranslation() {
 
 function setLanguage(langData) {
   currentLanguage = langData;
-  renderTitle(currentLanguage);
   renderDescription(currentLanguage);
   updateTranslation();
 }
