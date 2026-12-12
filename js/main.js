@@ -1,5 +1,6 @@
 import { translateLanguage } from "./translator.js";
 import { elderFuthark } from "./elderfuthark.js";
+import { youngerFuthark } from "./youngerFuthark.js";
 
 const inputText = document.getElementById("inputText");
 
@@ -75,7 +76,30 @@ function renderDescription(langData) {
   languageDescription.textContent = langData.description || "";
 }
 
-function switchLanguage(langData) {
+function updateTranslation() {
+  const text = inputText.value;
+
+  if (!text.trim()) {
+    outputText.textContent = "";
+    runeDetails.replaceChildren();
+    renderDescription(currentLanguage);
+    return;
+  }
+
+  const { runeText, details } = translateLanguage(text, currentLanguage);
+  outputText.textContent = runeText;
+  renderDescription(currentLanguage);
+
+  const list = document.createElement("ul");
+  for (const item of details) {
+    const li = document.createElement("li");
+    li.textContent = `${item.char} -> ${item.rune} (${item.name}, Laut: „${item.laut}“) – ${item.meaning}`;
+    list.appendChild(li);
+  }
+  runeDetails.replaceChildren(list);
+}
+
+function setLanguage(langData) {
   currentLanguage = langData;
   renderTitle(currentLanguage);
   renderDescription(currentLanguage);
