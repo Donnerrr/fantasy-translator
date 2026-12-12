@@ -193,3 +193,29 @@ textarea::placeholder {
   border-color: var(--accent);
   background: transparent;
 }
+
+@media (max-width: 520px) {
+  #languageSubtitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    height: auto;
+    min-height: 2.75rem;
+  }
+
+  #languageSubtitle button {
+    position: static;
+    transform: none;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  #languageSubtitle button.is-active {
+    transform: none;
+  }
+}
