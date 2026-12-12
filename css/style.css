@@ -183,7 +183,6 @@ textarea::placeholder {
   color: var(--text-main);
   border-color: rgba(230, 226, 216, 0.35);
 }
-}
 
 /* Aktiver Button in der Mitte: nur goldener Rand, helle Schrift, kein goldener Hintergrund */
 #languageSubtitle button.is-active {
