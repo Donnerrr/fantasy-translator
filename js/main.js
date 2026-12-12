@@ -61,6 +61,8 @@ function setLanguage(langData) {
   currentLanguage = langData;
   renderDescription(currentLanguage);
   updateTranslation();
+  elderButton.classList.toggle("is-active", langData === elderFuthark);
+  youngerButton.classList.toggle("is-active", langData === youngerFuthark);
 }
 
 setLanguage(elderFuthark);
