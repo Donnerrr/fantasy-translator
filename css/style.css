@@ -135,45 +135,44 @@ textarea::placeholder {
 }
 
 #languageSubtitle {
-  display: inline-flex;
+  width: 100%;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.35rem 0.5rem;
+  gap: 0.5rem;
+  padding: 0.35rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: var(--bg-surface-trans);
+  border: 1px solid var(--border-stone);
 }
 
 #languageSubtitle button {
   appearance: none;
-  border: 0;
-  background: rgba(255, 255, 255, 0.05);
-  color: inherit;
-  opacity: 0.62;
-  transform: scale(0.94);
-  z-index: 1;
-  padding: 0.45rem 0.95rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.45rem 1.1rem;
   border-radius: 999px;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   cursor: pointer;
   transition:
-    transform 0.22s ease,
-    opacity 0.22s ease,
-    background-color 0.22s ease,
-    box-shadow 0.22s ease;
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 #languageSubtitle button:hover {
-  opacity: 0.9;
-  transform: scale(0.98);
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 #languageSubtitle button.is-active {
-  opacity: 1;
+  color: var(--bg-page);
   font-weight: 600;
-  transform: scale(1.05);
-  z-index: 2;
-  background: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.02);
 }
