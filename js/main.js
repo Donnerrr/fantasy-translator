@@ -19,6 +19,8 @@ function renderDescription(langData) {
   languageDescription.textContent = langData.description || "";
 }
 
+renderDescription(elderFuthark);
+
 inputText.addEventListener("input", () => {
   autoResizeTextarea(inputText);
 
