@@ -1,10 +1,11 @@
-function loadImage(src){
-    return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error(`Hintergrundbild konnte nicht geladen werden: ${src}`));img.onerror = () => reject(new Error(‘Hintergrundbild konnte nicht geladen werden: ${src}‘));
-        img.src = src;
-    });
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () =>
+      reject(new Error(`Hintergrundbild konnte nicht geladen werden: ${src}`));
+    img.src = src;
+  });
 }
 
 //Bricht bei langem Text sauber um damit rahmen frei bleibt
