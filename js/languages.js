@@ -1,0 +1,57 @@
+import { elderFuthark } from "./elderfuthark.js";
+import { youngerFuthark } from "./youngerFuthark.js";
+
+/*
+  Jede Sprache hat:
+  - id:        interner Name (wird z. B. zum Merken der gewählten Variante genutzt)
+  - title:     Text im oberen Karussell (die "Überschrift")
+  - defaults:  Einstellungen, die für ALLE Varianten dieser Sprache gelten
+  - variants:  Liste der Varianten (unteres Karussell)
+
+  Eine Variante kann jeden Wert aus "defaults" überschreiben.
+  Beispiel: Mondrunen könnten ein eigenes fontFamily oder exportBackground haben.
+
+  Mögliche Felder (in defaults oder in der Variante):
+  - theme:            Wert für <body data-theme="..."> (siehe CSS)
+  - fontFamily:       Schrift für die Ausgabe UND den PNG-Export
+  - headerFontFamily: Schrift für den Titel im PNG-Export
+  - exportBackground: Hintergrundbild für den PNG-Export
+  - description:      Text unter den Buttons
+  - map / multiChars: Zuordnung Buchstabe -> Zeichen (map: null = Text bleibt, nur die Schrift wechselt)
+  - caseSensitive:    true = Groß-/Kleinschreibung bleibt erhalten (z. B. für Klingonisch)
+*/
+export const languages = [
+  {
+    id: "runes",
+    title: "Runenreihen",
+    defaults: {
+      theme: "futhark",
+      fontFamily: '"BabelStoneRunic", sans-serif',
+      headerFontFamily: '"Futhark", sans-serif',
+      exportBackground: "./img/stone-bg.jpeg",
+    },
+    variants: [elderFuthark, youngerFuthark], // später: Angelsächsisch, Mondrunen
+  },
+
+  /*
+  // Vorlage für später: Aurebesh (erst einkommentieren, wenn Font + Bild existieren)
+  {
+    id: "aurebesh",
+    title: "Aurebesh",
+    defaults: {
+      theme: "aurebesh",
+      fontFamily: '"Aurebesh", sans-serif',
+      headerFontFamily: '"Aurebesh", sans-serif',
+      exportBackground: "./img/aurebesh-bg.jpeg",
+    },
+    // Nur eine Variante -> das untere Karussell wird automatisch ausgeblendet
+    variants: [
+      {
+        title: "Aurebesh",
+        map: null, // keine Zuordnung nötig, die Schrift macht die Arbeit
+        description: "Aurebesh ist die Schrift aus Star Wars ...",
+      },
+    ],
+  },
+  */
+];
