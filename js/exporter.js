@@ -37,7 +37,7 @@ export async function exportTranslationAsPng({
     seriesTitle = "Elder Futhark",
     watermark = "fantasy-translater.pottanker.de",
     runeFontFamily = '"BabelStoneRunic", sans-serif',
-    uiFontFamily = "system-ui, sans-serif",
+    uiFontFamily = '"Futhark", sans-serif',
     backgroundSrc = "./img/stone-bg.jpeg",
     mode = "original", //original | Tattoo
     filename = "runen-export.png",
