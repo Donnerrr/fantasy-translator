@@ -240,6 +240,8 @@ textarea::placeholder {
 
 .carousel-item {
   position: absolute;
+  top: 50%;
+  left: 50%;
   appearance: none;
   border: 1px solid var(--border-stone);
   border-radius: 999px;
@@ -259,7 +261,7 @@ textarea::placeholder {
 
 /* Mitte (aktiv) */
 .carousel-item[data-offset="0"] {
-  transform: translateX(0) scale(1.06);
+  transform: translate(-50% -50%) scale(1.06);
   opacity: 1;
   z-index: 3;
   color: var(--text-main);
@@ -269,13 +271,13 @@ textarea::placeholder {
 
 /* Linker & rechter Nachbar */
 .carousel-item[data-offset="-1"] {
-  transform: translateX(-78%) scale(0.84);
+  transform: translate(calc(-50% -78%) -50%) scale(0.84);
   opacity: 0.62;
   z-index: 2;
 }
 
 .carousel-item[data-offset="1"] {
-  transform: translateX(78%) scale(0.84);
+  transform: translate(calc(-50% +78%) -50%) scale(0.84);
   opacity: 0.62;
   z-index: 2;
 }
