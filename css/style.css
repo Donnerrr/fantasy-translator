@@ -291,12 +291,11 @@ textarea::placeholder {
 }
 
 @media (max-width: 520px) {
-  .carousel-item[data-offset="-1"] {
-    transform: translate(calc(-50% -68%), -50%) scale(0.8);
-  }
-
+  .carousel-item[data-offset="-1"],
   .carousel-item[data-offset="1"] {
-    transform: translate(calc(-50% +68%), -50%) scale(0.8);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.8);
   }
 }
 
