@@ -3,14 +3,6 @@ import { elderFuthark } from "./elderfuthark.js";
 import { youngerFuthark } from "./youngerFuthark.js";
 import { exportTranslationAsPng } from "./exporter.js";
 
-window.addEventListener("error", (e) => {
-  alert(`JS-Fehler: ${e.message} (${e.filename}:${e.lineno})`);
-});
-
-window.addEventListener("unhandledrejection", (e) => {
-  alert(`Promise-Fehler: ${e.reason?.message || e.reason}`);
-});
-
 const inputText = document.getElementById("inputText");
 const outputText = document.getElementById("outputText");
 const runeDetails = document.getElementById("runeDetails");
