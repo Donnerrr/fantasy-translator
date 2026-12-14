@@ -38,7 +38,7 @@ export async function exportTranslationAsPng({
     watermark = "fantasy-translater.pottanker.de",
     runeFontFamily = '"BabelStoneRunic", sans-serif',
     uiFontFamily = "system-ui, sans-serif",
-    headerFontFamily = '"Futhark", sans-serif'
+    headerFontFamily = '"Futhark", sans-serif',
     backgroundSrc = "./img/stone-bg.jpeg",
     mode = "original", //original | Tattoo
     filename = "runen-export.png",
