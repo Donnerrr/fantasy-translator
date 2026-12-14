@@ -33,12 +33,6 @@ body {
   padding: 2rem 1rem;
   min-height: 100vh;
   background-color: var(--bg-page);
-  background-image:
-    linear-gradient(rgba(20, 23, 26, 0.82), rgba(20, 23, 26, 0.88)),
-    var(--bg-image);
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
   color: var(--text-main);
   font-family:
     system-ui,
@@ -48,6 +42,25 @@ body {
   transition:
     background-color 0.25s ease,
     color 0.25s ease;
+}
+
+/* Hintergrund als eigene, am Bildschirm festgenagelte Ebene.
+   So richtet sich die Bildgröße nach dem Bildschirm und nicht nach der Seitenhöhe. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(20, 23, 26, 0.82), rgba(20, 23, 26, 0.88)),
+    var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
 }
 
 main {
