@@ -37,7 +37,8 @@ export async function exportTranslationAsPng({
     seriesTitle = "Elder Futhark",
     watermark = "fantasy-translater.pottanker.de",
     runeFontFamily = '"BabelStoneRunic", sans-serif',
-    uiFontFamily = '"Futhark", sans-serif',
+    uiFontFamily = "system-ui, sans-serif",
+    headerFontFamily = '"Futhark", sans-serif'
     backgroundSrc = "./img/stone-bg.jpeg",
     mode = "original", //original | Tattoo
     filename = "runen-export.png",
@@ -71,7 +72,7 @@ export async function exportTranslationAsPng({
         //1. Oben mittig Aktive Runenreihe in die Lücke zwischen den Ornamenten
         const headerSize = Math.round(canvas.height * 0.038);
         ctx.save();
-        ctx.font = `600 ${headerSize}px ${uiFontFamily}`;
+        ctx.font = `600 ${headerSize}px ${headerFontFamily}`;
         ctx.fillStyle = "#d8d2c5";
         ctx.textAlign = "center";
         ctx.fillText(seriesTitle.toUpperCase(), canvas.width/2, canvas.height*0.075);
