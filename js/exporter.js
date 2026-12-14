@@ -70,8 +70,8 @@ export async function exportTranslationAsPng({
         }
 
         //1. Oben mittig Aktive Runenreihe in die Lücke zwischen den Ornamenten
-        let headerSize = Math.round(canvas.height * 0.038);
-        const maxHeaderWidth = canvas.width * 0.56;
+        let headerSize = Math.round(canvas.height * 0.032);
+        const maxHeaderWidth = canvas.width * 0.46;
 
         ctx.save();
         ctx.font = `600 ${headerSize}px ${headerFontFamily}`;
