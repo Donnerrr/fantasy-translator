@@ -70,9 +70,16 @@ export async function exportTranslationAsPng({
         }
 
         //1. Oben mittig Aktive Runenreihe in die Lücke zwischen den Ornamenten
-        const headerSize = Math.round(canvas.height * 0.038);
+        let headerSize = Math.round(canvas.height * 0.038);
+        const maxHeaderWidth = canvas.width * 0.56;
+
         ctx.save();
         ctx.font = `600 ${headerSize}px ${headerFontFamily}`;
+        while(ctx.measureText(seriesTitle.toUpperCase()).width > maxHeaderWidth && headerSize > 14){
+            headerSize -= 2;
+            ctx.font = `600 ${headerSize}px ${headerFontFamily}`;
+
+        }
         ctx.fillStyle = "#d8d2c5";
         ctx.textAlign = "center";
         ctx.fillText(seriesTitle.toUpperCase(), canvas.width/2, canvas.height*0.075);
