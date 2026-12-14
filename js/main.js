@@ -1,6 +1,7 @@
 import { translateLanguage } from "./translator.js";
 import { elderFuthark } from "./elderfuthark.js";
 import { youngerFuthark } from "./youngerFuthark.js";
+import { exportTranslationAsPng } from "./exporter.js";
 
 const inputText = document.getElementById("inputText");
 const outputText = document.getElementById("outputText");
@@ -9,6 +10,8 @@ const languageDescription = document.getElementById("languageDescription");
 const elderButton = document.getElementById("elderFutharkBtn");
 const youngerButton = document.getElementById("youngerFutharkBtn");
 const bodyTheme = document.body;
+const exportOriginalBtn = document.getElementById("exportOriginalBtn");
+const exportTattooBtn = document.getElementById("exportTattooBtn");
 
 let currentLanguage = elderFuthark;
 
@@ -24,6 +27,26 @@ elderButton.addEventListener("click", () => {
 youngerButton.addEventListener("click", () => {
   setLanguage(youngerFuthark);
 });
+
+exportOriginalBtn.addEventListener("click", () => {
+  exportTranslationAsPng({
+    text: outputText.textContent,
+    seriesTitle: currentLanguage.title,
+    mode: "original",
+    filename: `${currentLanguage.title.toLowerCase().replace(/\s+/g, "-")}-bild.png`,
+  });
+});
+
+exportTattooBtn.addEventListener("click", () => {
+  exportTranslationAsPng({
+    text: outputText.textContent,
+    seriesTitle: currentLanguage.title,
+    mode: "tattoo",
+    filename: `${currentLanguage.title.toLowerCase().replace(/\s+/g, "-")}-bild.png`,
+  });
+});
+
+
 
 inputText.addEventListener("input", () => {
   autoResizeTextarea(inputText);

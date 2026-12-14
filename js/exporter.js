@@ -8,7 +8,7 @@ function loadImage(src){
 }
 
 //Bricht bei langem Text sauber um damit rahmen frei bleibt
-function wrapTextLines(ctx, text,, maxWidth){
+function wrapTextLines(ctx, text, maxWidth){
     const paragraphs = text.split("\n");
     const lines = [];
 
@@ -20,6 +20,11 @@ function wrapTextLines(ctx, text,, maxWidth){
             const testLine = currentLine ? `${currentLine} ${word}` : word;
             if (ctx.measureText(testLine).width <= maxWidth) {
                 currentLine = testLine;
+            } else {
+                if (currentLine) {
+                    lines.push(currentLine);
+                }
+                    currentLine = word;
             }
         }
         if(currentLine){ lines.push(currentLine);}
@@ -33,7 +38,7 @@ export async function exportTranslationAsPng({
     watermark = "fantasy-translater.pottanker.de",
     runeFontFamily = '"BabelStoneRunic", sans-serif',
     uiFontFamily = "system-ui, sans-serif",
-    backgroundSrc = "../img/stone.bg.jpeg",
+    backgroundSrc = "./img/stone-bg.jpeg",
     mode = "original", //original | Tattoo
     filename = "runen-export.png",
 }) {
@@ -48,7 +53,7 @@ export async function exportTranslationAsPng({
         let bgImg = null;
         try {
             bgImg = await loadImage(backgroundSrc);
-        } catch (err);
+        } catch (err)
          {
             console.warn(err.message);    
         }
@@ -76,7 +81,7 @@ export async function exportTranslationAsPng({
         const footerSize = Math.round(canvas.height * 0.028);
         ctx.save();
         ctx.font = `400 ${footerSize}px ${uiFontFamily}`;
-        ctx.fillStyle = "rgby(216, 210, 197, 0.78";
+        ctx.fillStyle = "rgba(216, 210, 197, 0.78)";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(watermark, canvas.width/2, canvas.height*0.928);
@@ -91,7 +96,7 @@ export async function exportTranslationAsPng({
         while (lines.length > 3 && runeFontSize > 32) {
             runeFontSize -=6;
             ctx.font = `400 ${runeFontSize}px ${runeFontFamily}`;
-            lines.wrapTextLines(ctx, text.trim(), maxTextWidth);
+            lines = wrapTextLines(ctx, text.trim(), maxTextWidth);
         }
 
         const lineHeight = runeFontSize * 1.25;
@@ -102,7 +107,7 @@ export async function exportTranslationAsPng({
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#f2cf8d";
-        ctx.shadowColor = "rgba(235, 175, 85, 0.65";
+        ctx.shadowColor = "rgba(235, 175, 85, 0.65)";
         ctx.shadowBlur = Math.round(runeFontSize * 0.18);
 
         for(const line of lines){
@@ -123,7 +128,7 @@ export async function exportTranslationAsPng({
         while (lines.length > 3 && runeFontSize > 36) {
             runeFontSize -=8;
             ctx.font = `400 ${runeFontSize}px ${runeFontFamily}`;
-            lines.wrapTextLines(ctx, text.trim(), maxTextWidth);
+            lines = wrapTextLines(ctx, text.trim(), maxTextWidth);
         }
 
         const lineHeight = runeFontSize * 1.25;
