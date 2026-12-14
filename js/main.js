@@ -42,7 +42,7 @@ exportTattooBtn.addEventListener("click", () => {
     text: outputText.textContent,
     seriesTitle: currentLanguage.title,
     mode: "tattoo",
-    filename: `${currentLanguage.title.toLowerCase().replace(/\s+/g, "-")}-bild.png`,
+    filename: `${currentLanguage.title.toLowerCase().replace(/\s+/g, "-")}-tattoo.png`,
   });
 });
 
