@@ -287,3 +287,43 @@ textarea::placeholder {
     min-width: 11rem;
   }
 }
+
+/* ===== Ergänzungen für Sprach- und Varianten-Karussell ===== */
+
+/* display:grid würde das hidden-Attribut sonst überschreiben */
+.carousel[hidden] {
+  display: none;
+}
+
+/* Nur für Screenreader sichtbar (das echte h1 steckt im Sprach-Karussell) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sprach-Karussell sieht aus wie eine Überschrift: groß, Futhark-Schrift, keine Pille */
+.carousel--language .carousel-track {
+  height: 5rem;
+}
+
+.carousel--language .carousel-item,
+.carousel--language .carousel-item[data-offset="0"] {
+  font-family: "Futhark", system-ui, sans-serif;
+  font-size: clamp(1.4rem, 6.4vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.4rem;
+  background: transparent;
+  border-color: transparent;
+}
+
+.carousel--language .carousel-item[data-offset="0"] {
+  color: var(--text-main);
+}

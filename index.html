@@ -1,33 +1,86 @@
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./css/style.css" />
-    <title>Pottanker - Fantasy Übersetzer</title>
-  </head>
-  <body data-theme="futhark">
-    <main>
-      <h1 id="languageTitle">Runenreihen</h1>
-      <div class="carousel" id="runeCarousel" aria-label="Runenreihen auswählen">
-  <button type="button" class="carousel-arrow" id="prevRuneBtn" aria-label="Vorherige Runenreihe">&lt;</button>
-  <div class="carousel-track" id="runeCarouselTrack"></div>
-  <button type="button" class="carousel-arrow" id="nextRuneBtn" aria-label="Nächste Runenreihe">&gt;</button>
-</div>
-      <textarea
-        id="inputText"
-        rows="1"
-        placeholder="Hier Text eingeben..."
-      ></textarea>
-      <pre id="outputText"></pre>
-      <div class="export-actions">
-        <button type="button" id="exportOriginalBtn" class="export-btn">Bild speichern</button>
-        <button type="button" id="exportTattooBtn" class="export-btn export-btn--secondary">Tattoo-Vorlage</button>
-      </div>
-      <div id="runeDetails"></div>
-      <p id="languageDescription"></p>
-    </main>
+<!doctype html>
 
-    <script type="module" src="./js/main.js"></script>
-  </body>
-</html>
+<html lang="de">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <title>Pottanker - Fantasy Übersetzer</title>
+
+  </head>
+
+  <body data-theme="futhark">
+
+    <main>
+
+      <h1 class="visually-hidden">Fantasy Übersetzer</h1>
+
+
+
+      <!-- Karussell 1: Sprache (dient gleichzeitig als Überschrift) -->
+
+      <div class="carousel carousel--language" id="languageCarousel" aria-label="Sprache auswählen">
+
+        <button type="button" class="carousel-arrow" id="prevLangBtn" aria-label="Vorherige Sprache">&lt;</button>
+
+        <div class="carousel-track" id="languageTrack"></div>
+
+        <button type="button" class="carousel-arrow" id="nextLangBtn" aria-label="Nächste Sprache">&gt;</button>
+
+      </div>
+
+
+
+      <!-- Karussell 2: Variante der gewählten Sprache (wird bei nur einer Variante ausgeblendet) -->
+
+      <div class="carousel" id="variantCarousel" aria-label="Variante auswählen">
+
+        <button type="button" class="carousel-arrow" id="prevVariantBtn" aria-label="Vorherige Variante">&lt;</button>
+
+        <div class="carousel-track" id="variantTrack"></div>
+
+        <button type="button" class="carousel-arrow" id="nextVariantBtn" aria-label="Nächste Variante">&gt;</button>
+
+      </div>
+
+
+
+      <textarea
+
+        id="inputText"
+
+        rows="1"
+
+        placeholder="Hier Text eingeben..."
+
+      ></textarea>
+
+      <pre id="outputText"></pre>
+
+      <div class="export-actions">
+
+        <button type="button" id="exportOriginalBtn" class="export-btn">Bild speichern</button>
+
+        <button type="button" id="exportTattooBtn" class="export-btn export-btn--secondary">Tattoo-Vorlage</button>
+
+      </div>
+
+      <div id="runeDetails"></div>
+
+      <p id="languageDescription"></p>
+
+    </main>
+
+
+
+    <script type="module" src="./js/main.js"></script>
+
+  </body>
+
+</html>
+

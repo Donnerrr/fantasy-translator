@@ -1,70 +1,62 @@
+import { languages } from "./languages.js";
 import { translateLanguage } from "./translator.js";
-import { elderFuthark } from "./elderfuthark.js";
-import { youngerFuthark } from "./youngerFuthark.js";
 import { exportTranslationAsPng } from "./exporter.js";
+import { createCarousel } from "./carousel.js";
 
+// ---------- HTML-Elemente ----------
 const inputText = document.getElementById("inputText");
 const outputText = document.getElementById("outputText");
 const runeDetails = document.getElementById("runeDetails");
 const languageDescription = document.getElementById("languageDescription");
-const bodyTheme = document.body;
 const exportOriginalBtn = document.getElementById("exportOriginalBtn");
 const exportTattooBtn = document.getElementById("exportTattooBtn");
+const variantCarouselEl = document.getElementById("variantCarousel");
 
-const carouselTrack = document.getElementById("runeCarouselTrack");
-const prevRuneBtn = document.getElementById("prevRuneBtn");
-const nextRuneBtn = document.getElementById("nextRuneBtn");
+// ---------- Zustand ----------
+let language = languages[0]; // aktive Sprache, z. B. "Runenreihen"
+let variant = language.variants[0]; // aktive Variante, z. B. "Älteres Futhark"
 
-const runeSeries = [elderFuthark, youngerFuthark];
-let currentLanguage = runeSeries[0];
-let activeIndex = 0;
-let touchStartX = 0;
+// Merkt sich pro Sprache die zuletzt gewählte Variante.
+// Beispiel: Du stellst Jüngeres Futhark ein, wechselst zu einer anderen Sprache
+// und kommst zurück -> es ist wieder "Jüngeres Futhark" aktiv.
+const lastVariantIndex = new Map();
 
+// Fasst Sprach-Defaults und Variante zu EINER Konfiguration zusammen.
+// Bei gleichen Schlüsseln gewinnt die Variante (sie steht weiter hinten).
+function getConfig() {
+  return { ...language.defaults, ...variant };
+}
+
+// ---------- Anzeige aktualisieren ----------
 function autoResizeTextarea(el) {
   el.style.height = "auto";
   el.style.height = `${el.scrollHeight}px`;
 }
 
-exportOriginalBtn.addEventListener("click", () => {
-  exportTranslationAsPng({
-    text: outputText.textContent,
-    seriesTitle: currentLanguage.title,
-    mode: "original",
-    filename: `${currentLanguage.title.toLowerCase().replace(/\s+/g, "-")}-bild.png`,
-  });
-});
+// Wendet die aktuelle Konfiguration auf die Seite an:
+// Theme (Farben/Hintergrund), Schrift der Ausgabe und Beschreibung.
+function applyConfig() {
+  const cfg = getConfig();
 
-exportTattooBtn.addEventListener("click", () => {
-  exportTranslationAsPng({
-    text: outputText.textContent,
-    seriesTitle: currentLanguage.title,
-    mode: "tattoo",
-    filename: `${currentLanguage.title.toLowerCase().replace(/\s+/g, "-")}-tattoo.png`,
-  });
-});
+  document.body.dataset.theme = cfg.theme || "futhark";
+  outputText.style.fontFamily = cfg.fontFamily;
+  languageDescription.textContent = cfg.description || "";
 
-inputText.addEventListener("input", () => {
-  autoResizeTextarea(inputText);
   updateTranslation();
-});
-
-function renderDescription(langData) {
-  languageDescription.textContent = langData.description || "";
 }
 
+// Übersetzt den eingegebenen Text und zeigt Ergebnis + Detail-Liste.
 function updateTranslation() {
   const text = inputText.value;
 
   if (!text.trim()) {
     outputText.textContent = "";
     runeDetails.replaceChildren();
-    renderDescription(currentLanguage);
     return;
   }
 
-  const { runeText, details } = translateLanguage(text, currentLanguage);
+  const { runeText, details } = translateLanguage(text, getConfig());
   outputText.textContent = runeText;
-  renderDescription(currentLanguage);
 
   const list = document.createElement("ul");
   for (const item of details) {
@@ -75,71 +67,64 @@ function updateTranslation() {
   runeDetails.replaceChildren(list);
 }
 
-function renderTheme(langData) {
-  const theme = langData.theme || "futhark";
-  bodyTheme.dataset.theme = theme;
-}
+// ---------- Karussells ----------
+// Unteres Karussell: Varianten der aktiven Sprache.
+// Wird zuerst angelegt, weil das obere Karussell es benutzt.
+const variantCarousel = createCarousel({
+  track: document.getElementById("variantTrack"),
+  prevBtn: document.getElementById("prevVariantBtn"),
+  nextBtn: document.getElementById("nextVariantBtn"),
+  onSelect: (selectedVariant, index) => {
+    variant = selectedVariant;
+    lastVariantIndex.set(language.id, index);
+    applyConfig();
+  },
+});
 
-function renderCarousel() {
-  carouselTrack.replaceChildren();
-  const total = runeSeries.length;
+// Oberes Karussell: Sprachen.
+const languageCarousel = createCarousel({
+  track: document.getElementById("languageTrack"),
+  prevBtn: document.getElementById("prevLangBtn"),
+  nextBtn: document.getElementById("nextLangBtn"),
+  onSelect: (selectedLanguage) => {
+    language = selectedLanguage;
 
-  runeSeries.forEach((lang, index) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "carousel-item";
-    btn.textContent = lang.title;
+    // Untere Reihe nur zeigen, wenn es wirklich etwas zu wählen gibt.
+    variantCarouselEl.hidden = language.variants.length < 2;
 
-    let diff = index - activeIndex;
-    if (diff > total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
+    // Varianten der neuen Sprache ins untere Karussell laden.
+    // Das löst dessen onSelect aus, und das ruft applyConfig() auf.
+    variantCarousel.setItems(
+      language.variants,
+      lastVariantIndex.get(language.id) ?? 0
+    );
+  },
+});
 
-    btn.dataset.offset = String(diff);
-    btn.setAttribute("aria-pressed", String(index === activeIndex));
+// ---------- Export ----------
+function exportAs(mode, suffix) {
+  const cfg = getConfig();
 
-    btn.addEventListener("click", () => {
-      selectSeries(index);
-    });
-
-    carouselTrack.appendChild(btn);
+  exportTranslationAsPng({
+    text: outputText.textContent,
+    subText: inputText.value,
+    seriesTitle: cfg.title,
+    mode,
+    runeFontFamily: cfg.fontFamily,
+    headerFontFamily: cfg.headerFontFamily,
+    backgroundSrc: cfg.exportBackground,
+    filename: `${cfg.title.toLowerCase().replace(/\s+/g, "-")}-${suffix}.png`,
   });
 }
 
-function selectSeries(index) {
-  const total = runeSeries.length;
-  activeIndex = ((index % total) + total) % total;
-  setLanguage(runeSeries[activeIndex]);
-  renderCarousel();
-}
+exportOriginalBtn.addEventListener("click", () => exportAs("original", "bild"));
+exportTattooBtn.addEventListener("click", () => exportAs("tattoo", "tattoo"));
 
-prevRuneBtn.addEventListener("click", () => selectSeries(activeIndex - 1));
-nextRuneBtn.addEventListener("click", () => selectSeries(activeIndex + 1));
-
-carouselTrack.addEventListener(
-  "touchstart",
-  (e) => {
-    touchStartX = e.changedTouches[0].clientX;
-  },
-  { passive: true }
-);
-
-carouselTrack.addEventListener(
-  "touchend",
-  (e) => {
-    const deltaX = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(deltaX) > 35) {
-      if (deltaX < 0) selectSeries(activeIndex + 1);
-      else selectSeries(activeIndex - 1);
-    }
-  },
-  { passive: true }
-);
-
-function setLanguage(langData) {
-  currentLanguage = langData;
-  renderDescription(currentLanguage);
-  renderTheme(currentLanguage);
+// ---------- Eingabe ----------
+inputText.addEventListener("input", () => {
+  autoResizeTextarea(inputText);
   updateTranslation();
-}
+});
 
-selectSeries(0);
+// ---------- Start ----------
+languageCarousel.setItems(languages);
