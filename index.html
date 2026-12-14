@@ -9,10 +9,11 @@
   <body data-theme="futhark">
     <main>
       <h1 id="languageTitle">Runenreihen</h1>
-      <div id="languageSubtitle">
-        <button id="elderFutharkBtn" type="button">Älteres Futhark</button>
-        <button id="youngerFutharkBtn" type="button">Jüngeres Futhark</button>
-      </div>
+      <div class="carousel" id="runeCarousel" aria-label="Runenreihen auswählen">
+  <button type="button" class="carousel-arrow" id="prevRuneBtn" aria-label="Vorherige Runenreihe">&lt;</button>
+  <div class="carousel-track" id="runeCarouselTrack"></div>
+  <button type="button" class="carousel-arrow" id="nextRuneBtn" aria-label="Nächste Runenreihe">&gt;</button>
+</div>
       <textarea
         id="inputText"
         rows="1"
