@@ -261,7 +261,7 @@ textarea::placeholder {
 
 /* Mitte (aktiv) */
 .carousel-item[data-offset="0"] {
-  transform: translate(-50% -50%) scale(1.06);
+  transform: translate(-50%, -50%) scale(1.06);
   opacity: 1;
   z-index: 3;
   color: var(--text-main);
@@ -271,13 +271,13 @@ textarea::placeholder {
 
 /* Linker & rechter Nachbar */
 .carousel-item[data-offset="-1"] {
-  transform: translate(calc(-50% -78%) -50%) scale(0.84);
+  transform: translate(calc(-50% -78%), -50%) scale(0.84);
   opacity: 0.62;
   z-index: 2;
 }
 
 .carousel-item[data-offset="1"] {
-  transform: translate(calc(-50% +78%) -50%) scale(0.84);
+  transform: translate(calc(-50% +78%), -50%) scale(0.84);
   opacity: 0.62;
   z-index: 2;
 }
@@ -286,17 +286,17 @@ textarea::placeholder {
 .carousel-item:not([data-offset="0"]):not([data-offset="-1"]):not([data-offset="1"]) {
   opacity: 0;
   pointer-events: none;
-  transform: translateX(0) scale(0.7);
+  transform: translate(-50%, -50%) scale(0.7);
   z-index: 1;
 }
 
 @media (max-width: 520px) {
   .carousel-item[data-offset="-1"] {
-    transform: translateX(-68%) scale(0.8);
+    transform: translate(calc(-50% -68%), -50%) scale(0.8);
   }
 
   .carousel-item[data-offset="1"] {
-    transform: translateX(68%) scale(0.8);
+    transform: translate(calc(-50% +68%), -50%) scale(0.8);
   }
 }
 
