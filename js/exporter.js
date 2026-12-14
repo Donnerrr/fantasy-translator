@@ -32,6 +32,39 @@ function wrapTextLines(ctx, text, maxWidth){
     return lines;
 }
 
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+async function finishCanvasExport(canvas, filename) {
+  const blob = await new Promise((resolve) => {
+    canvas.toBlob((b) => resolve(b), "image/png");
+  });
+  if (!blob) return;
+
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const file = new File([blob], filename, { type: "image/png" });
+
+  if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: filename });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  triggerBlobDownload(blob, filename);
+}
+
 export async function exportTranslationAsPng({
     text,
     seriesTitle = "Elder Futhark",
@@ -153,8 +186,5 @@ export async function exportTranslationAsPng({
         }
     }
 
-    const link = document.createElement("a");
-    link.href = canvas.toDataURL("image/png");
-    link.download = filename;
-    link.click();
+        await finishCanvasExport(canvas, filename);
 }
