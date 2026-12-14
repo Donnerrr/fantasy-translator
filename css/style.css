@@ -211,13 +211,13 @@ textarea::placeholder {
 
 /* Linker & rechter Nachbar */
 .carousel-item[data-offset="-1"] {
-  transform: translate(calc(-50% -78%), -50%) scale(0.84);
+  transform: translate(calc(-50% - 115%), -50%) scale(0.84);
   opacity: 0.62;
   z-index: 2;
 }
 
 .carousel-item[data-offset="1"] {
-  transform: translate(calc(-50% +78%), -50%) scale(0.84);
+  transform: translate(calc(-50% + 115%), -50%) scale(0.84);
   opacity: 0.62;
   z-index: 2;
 }
