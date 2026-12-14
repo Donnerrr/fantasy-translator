@@ -7,26 +7,23 @@ const inputText = document.getElementById("inputText");
 const outputText = document.getElementById("outputText");
 const runeDetails = document.getElementById("runeDetails");
 const languageDescription = document.getElementById("languageDescription");
-const elderButton = document.getElementById("elderFutharkBtn");
-const youngerButton = document.getElementById("youngerFutharkBtn");
 const bodyTheme = document.body;
 const exportOriginalBtn = document.getElementById("exportOriginalBtn");
 const exportTattooBtn = document.getElementById("exportTattooBtn");
 
-let currentLanguage = elderFuthark;
+const carouselTrack = document.getElementById("runeCarouselTrack");
+const prevRuneBtn = document.getElementById("prevRuneBtn");
+const nextRuneBtn = document.getElementById("nextRuneBtn");
+
+const runeSeries = [elderFuthark, youngerFuthark];
+let currentLanguage = runeSeries[0];
+let activeIndex = 0;
+let touchStartX = 0;
 
 function autoResizeTextarea(el) {
   el.style.height = "auto";
   el.style.height = `${el.scrollHeight}px`;
 }
-
-elderButton.addEventListener("click", () => {
-  setLanguage(elderFuthark);
-});
-
-youngerButton.addEventListener("click", () => {
-  setLanguage(youngerFuthark);
-});
 
 exportOriginalBtn.addEventListener("click", () => {
   exportTranslationAsPng({
@@ -45,8 +42,6 @@ exportTattooBtn.addEventListener("click", () => {
     filename: `${currentLanguage.title.toLowerCase().replace(/\s+/g, "-")}-tattoo.png`,
   });
 });
-
-
 
 inputText.addEventListener("input", () => {
   autoResizeTextarea(inputText);
@@ -85,13 +80,66 @@ function renderTheme(langData) {
   bodyTheme.dataset.theme = theme;
 }
 
+function renderCarousel() {
+  carouselTrack.replaceChildren();
+  const total = runeSeries.length;
+
+  runeSeries.forEach((lang, index) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "carousel-item";
+    btn.textContent = lang.title;
+
+    let diff = index - activeIndex;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+
+    btn.dataset.offset = String(diff);
+    btn.setAttribute("aria-pressed", String(index === activeIndex));
+
+    btn.addEventListener("click", () => {
+      selectSeries(index);
+    });
+
+    carouselTrack.appendChild(btn);
+  });
+}
+
+function selectSeries(index) {
+  const total = runeSeries.length;
+  activeIndex = ((index % total) + total) % total;
+  setLanguage(runeSeries[activeIndex]);
+  renderCarousel();
+}
+
+prevRuneBtn.addEventListener("click", () => selectSeries(activeIndex - 1));
+nextRuneBtn.addEventListener("click", () => selectSeries(activeIndex + 1));
+
+carouselTrack.addEventListener(
+  "touchstart",
+  (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  },
+  { passive: true }
+);
+
+carouselTrack.addEventListener(
+  "touchend",
+  (e) => {
+    const deltaX = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(deltaX) > 35) {
+      if (deltaX < 0) selectSeries(activeIndex + 1);
+      else selectSeries(activeIndex - 1);
+    }
+  },
+  { passive: true }
+);
+
 function setLanguage(langData) {
   currentLanguage = langData;
   renderDescription(currentLanguage);
   renderTheme(currentLanguage);
   updateTranslation();
-  elderButton.classList.toggle("is-active", langData === elderFuthark);
-  youngerButton.classList.toggle("is-active", langData === youngerFuthark);
 }
 
-setLanguage(elderFuthark);
+selectSeries(0);
