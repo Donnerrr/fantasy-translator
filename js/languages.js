@@ -1,6 +1,7 @@
 import { elderFuthark } from "./elderfuthark.js";
 import { youngerFuthark } from "./youngerFuthark.js";
 import { futhorc } from "./futhorc.js";
+import { mondrunen } from "./mondrunen.js";
 
 /*
   Jede Sprache hat:
@@ -31,7 +32,7 @@ export const languages = [
       headerFontFamily: '"Futhark", sans-serif',
       exportBackground: "./img/stone-bg.jpeg",
     },
-    variants: [elderFuthark, youngerFuthark, futhorc], // später: Angelsächsisch, Mondrunen
+    variants: [elderFuthark, youngerFuthark, futhorc, mondrunen], // später: Angelsächsisch, Mondrunen
   },
 
   /*
