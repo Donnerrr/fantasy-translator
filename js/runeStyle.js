@@ -148,7 +148,7 @@ export function drawGlowLines(
   paint(ctx, "fill");
 
   // 4. Heller Gischt-Kern mit spürbarem Blaustich
-  ctx.shadowColor = "rgba(120, 215, 255, 0.9)";
+  ctx.shadowColor = "rgba(130, 230, 255, 0.9)";
   ctx.shadowBlur = blurScale * 0.08;
   ctx.fillStyle = "#eaf9ff";
   paint(ctx, "fill");
