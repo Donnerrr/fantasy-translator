@@ -136,9 +136,9 @@ export function drawGlowLines(
   paint(ctx, "stroke", d * 0.5, d * 0.7);
 
   // 2. Weites Umgebungslicht auf dem Stein (zart, damit der Stein sichtbar bleibt)
-  ctx.shadowColor = "rgba(0, 145, 255, 0.34)";
+  ctx.shadowColor = "rgba(0, 145, 255, 0.38)";
   ctx.shadowBlur = blurScale * 0.65;
-  ctx.fillStyle = "rgba(25, 165, 255, 0.14)";
+  ctx.fillStyle = "rgba(25, 165, 255, 0.2)";
   paint(ctx, "fill");
 
   // 3. Kräftigerer blauer Hof direkt um die Rune
@@ -150,7 +150,7 @@ export function drawGlowLines(
   // 4. Heller Gischt-Kern mit spürbarem Blaustich
   ctx.shadowColor = "rgba(120, 215, 255, 0.9)";
   ctx.shadowBlur = blurScale * 0.08;
-  ctx.fillStyle = "#d8f3ff";
+  ctx.fillStyle = "#eaf9ff";
   paint(ctx, "fill");
 
   // 5. Innenschatten für Tiefe
