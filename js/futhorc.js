@@ -54,10 +54,10 @@ const futhorcMap = {
 };
 
 export const futhorc = {
-  title: "Futhorc (Angelsächsische Runen)",
+  title: "Angelsächsisch",
   map: futhorcMap,
   multiChars: ["calc", "sch", "gar", "cw", "qu", "ea", "ia", "io", "ae", "oe", "ng", "th", "sh", "ch", "st",],
   description:
-    "Das Angelsächsische Futhorc entwickelte sich ab dem 5. Jahrhunder aus dem älteren Futhark und wurde vor allem im altenglischen und altfriesischen Sprachraum genutzt. Es wuchs von 24 erst auf 29, in späten Handschriften sogar auf 33 Runen an. Für fehlende moderne Buchstaben wurden Runen mit ähnlichem Wortlaut gewählt.",
+    "Das Angelsächsische Futhorc entwickelte sich ab dem 5. Jahrhundert aus dem älteren Futhark und wurde vor allem im altenglischen und altfriesischen Sprachraum genutzt. Es wuchs von 24 erst auf 29, in späten Handschriften sogar auf 33 Runen an. Für fehlende moderne Buchstaben wurden Runen mit ähnlichem Wortlaut gewählt.",
   theme: "futhark",
 };
