@@ -104,7 +104,10 @@ export function drawGlowLines(
 ) {
   const w = ctx.canvas.width;
   const h = ctx.canvas.height;
+  if (!w || !h) return;
+
   const d = Math.max(1, Math.round(fontSize * 0.02));
+  const blurScale = Math.min(fontSize, 150);
 
   function paint(c, mode, dx = 0, dy = 0) {
     let y = startY;
@@ -125,50 +128,52 @@ export function drawGlowLines(
   ctx.save();
   setup(ctx);
 
-  // 1. Dunkler Untergrund-Schatten, damit die Rune auf dem Stein sitzt
-  ctx.lineWidth = d * 2.2;
-  ctx.strokeStyle = "rgba(0, 12, 28, 0.75)";
-  ctx.shadowColor = "rgba(0, 8, 20, 0.85)";
-  ctx.shadowBlur = fontSize * 0.14;
-  paint(ctx, "stroke", d * 0.6, d * 0.8);
+  // 1. Dunkler Untergrund-Schatten für Tiefe im Stein
+  ctx.lineWidth = d * 2;
+  ctx.strokeStyle = "rgba(0, 14, 34, 0.75)";
+  ctx.shadowColor = "rgba(0, 10, 26, 0.85)";
+  ctx.shadowBlur = blurScale * 0.12;
+  paint(ctx, "stroke", d * 0.5, d * 0.7);
 
-  // 2. Breiter äußerer Gischt-Glow (kräftiges Leuchtblau)
-  ctx.shadowColor = "rgba(0, 165, 255, 0.75)";
-  ctx.shadowBlur = fontSize * 0.45;
-  ctx.fillStyle = "rgba(40, 180, 255, 0.35)";
-  paint(ctx, "fill");
-  paint(ctx, "fill"); // doppelt legen verstärkt den Glow ohne nur einen Wert zu überschreiben
-
-  // 3. Engerer, intensiverer Hof
-  ctx.shadowColor = "rgba(85, 210, 255, 0.95)";
-  ctx.shadowBlur = fontSize * 0.16;
-  ctx.fillStyle = "#8ce0ff";
+  // 2. Weites Umgebungslicht auf dem Stein (zart, damit der Stein sichtbar bleibt)
+  ctx.shadowColor = "rgba(0, 145, 255, 0.34)";
+  ctx.shadowBlur = blurScale * 0.65;
+  ctx.fillStyle = "rgba(25, 165, 255, 0.14)";
   paint(ctx, "fill");
 
-  // 4. Heller Gischt-Kern (fast weiß mit leichtem Blau)
-  ctx.shadowColor = "rgba(180, 240, 255, 0.9)";
-  ctx.shadowBlur = fontSize * 0.05;
-  ctx.fillStyle = "#eefaff";
+  // 3. Kräftigerer blauer Hof direkt um die Rune
+  ctx.shadowColor = "rgba(0, 165, 255, 0.9)";
+  ctx.shadowBlur = blurScale * 0.28;
+  ctx.fillStyle = "#38b8ff";
   paint(ctx, "fill");
 
-  // 5. Subtiler Innenschatten für Tiefe statt flachem Leucht-Balken
+  // 4. Heller Gischt-Kern mit spürbarem Blaustich
+  ctx.shadowColor = "rgba(120, 215, 255, 0.9)";
+  ctx.shadowBlur = blurScale * 0.08;
+  ctx.fillStyle = "#d8f3ff";
+  paint(ctx, "fill");
+
+  // 5. Innenschatten für Tiefe
+  ctx.shadowColor = "transparent";
+  ctx.shadowBlur = 0;
+
   const inner = makeCanvas(w, h);
   const ic = inner.getContext("2d");
   setup(ic);
 
-  ic.fillStyle = "rgba(0, 55, 110, 0.38)";
+  ic.fillStyle = "rgba(0, 60, 130, 0.36)";
   ic.fillRect(0, 0, w, h);
   ic.globalCompositeOperation = "destination-out";
   ic.fillStyle = "#000";
-  paint(ic, "fill", d * 1.1, d * 1.1);
+  paint(ic, "fill", d, d);
   ic.globalCompositeOperation = "destination-in";
   paint(ic, "fill");
   ctx.drawImage(inner, 0, 0);
 
   // 6. Feine helle Kante oben links
   ctx.lineWidth = Math.max(1, d * 0.5);
-  ctx.strokeStyle = "rgba(240, 252, 255, 0.55)";
-  paint(ctx, "stroke", -d * 0.35, -d * 0.35);
+  ctx.strokeStyle = "rgba(220, 246, 255, 0.55)";
+  paint(ctx, "stroke", -d * 0.3, -d * 0.3);
 
   ctx.restore();
 }
