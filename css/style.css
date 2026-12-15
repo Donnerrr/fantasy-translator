@@ -1,19 +1,54 @@
 /* Standard-Basis (Fallback) */
 :root,
 body[data-theme="futhark"] {
-  --bg-page: #14171a; /* dunkler Schiefer */
-  --bg-surface: #1e2328; /* gehauener Stein für Felder/Karten */
-  --bg-input: #101316; /* vertieftes Eingabefeld */
-  --text-main: #e6e2d8; /* heller Kalkstein / Knochen */
-  --text-muted: #9aa2a8; /* verwitterter Stein für Nebeninfos */
-  --accent: #c89b54; /* warmes Messing / Gold für Runen & Akzente */
-  --border-stone: #323a42; /* Steinkante */
+  --bg-page: #14171a;
+  --bg-surface: #1e2328;
+  --bg-input: #101316;
+  --text-main: #e6e2d8;
+  --text-muted: #9aa2a8;
+  --accent: #c89b54;
+  --border-stone: #323a42;
   --bg-image: url("../img/IMG_2890.png");
   --bg-surface-trans: rgba(30, 35, 40, 0.72);
   --bg-input-trans: rgba(16, 19, 22, 0.78);
+  --bg-overlay-top: rgba(20, 23, 26, 0.82);
+  --bg-overlay-bottom: rgba(20, 23, 26, 0.88);
+  --font-output: "BabelStoneRunic", sans-serif;
 }
 
-/* Beispiel für ein zweites Sprach-Theme später (z. B. Aurebesh / Sci-Fi) */
+/* Tolkien / Mittelerde: Moria & Ithildin-Mondlicht */
+body[data-theme="tolkien"] {
+  --bg-page: #0c1219;
+  --bg-surface: #141e29;
+  --bg-input: #090e14;
+  --text-main: #e3ecf5;
+  --text-muted: #8a9db0;
+  --accent: #7cc6ff;
+  --border-stone: #263749;
+  --bg-image: url("../img/IMG_2890.png");
+  --bg-surface-trans: rgba(20, 30, 41, 0.76);
+  --bg-input-trans: rgba(9, 14, 20, 0.82);
+  --bg-overlay-top: rgba(10, 16, 24, 0.82);
+  --bg-overlay-bottom: rgba(8, 13, 20, 0.9);
+  --font-output: "BabelStoneMoonRunes", "BabelStoneRunic", sans-serif;
+}
+
+/* Bruchtal / Lothlórien (Elbisch / Tengwar) */
+body[data-theme="elvish"] {
+  --bg-page: #101714;
+  --bg-surface: #18241f;
+  --bg-input: #0b110e;
+  --text-main: #ebe8df;
+  --text-muted: #93a39a;
+  --accent: #b8d4a3;
+  --border-stone: #2b3d35;
+  --bg-surface-trans: rgba(24, 36, 31, 0.76);
+  --bg-input-trans: rgba(11, 17, 14, 0.82);
+  --bg-overlay-top: rgba(14, 22, 18, 0.82);
+  --bg-overlay-bottom: rgba(11, 18, 15, 0.9);
+}
+
+/* Aurebesh / Sci-Fi */
 body[data-theme="aurebesh"] {
   --bg-page: #0d131a;
   --bg-surface: #15202b;
@@ -22,6 +57,10 @@ body[data-theme="aurebesh"] {
   --text-muted: #7f9bb3;
   --accent: #4ea8de;
   --border-stone: #26384a;
+  --bg-surface-trans: rgba(21, 32, 43, 0.76);
+  --bg-input-trans: rgba(10, 15, 20, 0.82);
+  --bg-overlay-top: rgba(13, 19, 26, 0.82);
+  --bg-overlay-bottom: rgba(10, 15, 20, 0.9);
 }
 
 * {
@@ -44,8 +83,6 @@ body {
     color 0.25s ease;
 }
 
-/* Hintergrund als eigene, am Bildschirm festgenagelte Ebene.
-   So richtet sich die Bildgröße nach dem Bildschirm und nicht nach der Seitenhöhe. */
 body::before {
   content: "";
   position: fixed;
@@ -56,7 +93,7 @@ body::before {
   height: 100lvh;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(20, 23, 26, 0.82), rgba(20, 23, 26, 0.88)),
+    linear-gradient(var(--bg-overlay-top), var(--bg-overlay-bottom)),
     var(--bg-image);
   background-size: cover;
   background-position: center;
@@ -75,6 +112,7 @@ main {
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "BabelStoneRunic";
   src: url("../fonts/BabelStoneRunic.woff2") format("woff2");
@@ -110,6 +148,10 @@ textarea {
   text-align: center;
   resize: none;
   overflow: hidden;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 textarea:focus {
@@ -124,12 +166,16 @@ textarea:focus {
   border: 1px solid var(--border-stone);
   border-radius: 8px;
   color: var(--accent);
-  font-family: "BabelStoneRunic", sans-serif;
+  font-family: var(--font-output);
   font-size: 1.8rem;
   letter-spacing: 0.12em;
   text-align: center;
   white-space: pre-wrap;
   word-break: break-word;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 #runeDetails ul {
@@ -147,6 +193,9 @@ textarea:focus {
   border: 1px solid var(--border-stone);
   border-radius: 6px;
   text-align: center;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 #languageDescription {
@@ -169,7 +218,7 @@ textarea::placeholder {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
-  touch-action: pan-y; /* vertikales Scrollen der Seite bleibt frei */
+  touch-action: pan-y;
 }
 
 .carousel-arrow {
@@ -178,12 +227,15 @@ textarea::placeholder {
   height: 2.2rem;
   border-radius: 999px;
   border: 1px solid var(--border-stone);
-  background: rgba(16, 19, 22, 0.72);
+  background: var(--bg-input-trans);
   color: var(--text-main);
   font: inherit;
   font-size: 1.1rem;
   cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.25s ease,
+    transform 0.2s ease;
 }
 
 .carousel-arrow:hover {
@@ -215,7 +267,7 @@ textarea::placeholder {
   appearance: none;
   border: 1px solid var(--border-stone);
   border-radius: 999px;
-  background: rgba(30, 35, 40, 0.85);
+  background: var(--bg-surface-trans);
   color: var(--text-muted);
   padding: 0.42rem 1rem;
   font: inherit;
@@ -225,11 +277,11 @@ textarea::placeholder {
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.28s ease,
+    background-color 0.25s ease,
     color 0.2s ease,
     border-color 0.2s ease;
 }
 
-/* Mitte (aktiv) */
 .carousel-item[data-offset="0"] {
   transform: translate(-50%, -50%) scale(1.06);
   opacity: 1;
@@ -241,7 +293,6 @@ textarea::placeholder {
   border-color: var(--accent);
 }
 
-/* Linker & rechter Nachbar */
 .carousel-item[data-offset="-1"] {
   transform: translate(calc(-50% - clamp(12.5rem, 34cqw, 17rem)), -50%) scale(0.84);
   opacity: 0.62;
@@ -254,7 +305,6 @@ textarea::placeholder {
   z-index: 2;
 }
 
-/* Alles weiter außen ausblenden */
 .carousel-item:not([data-offset="0"]):not([data-offset="-1"]):not([data-offset="1"]) {
   opacity: 0;
   pointer-events: none;
@@ -271,63 +321,59 @@ textarea::placeholder {
   }
 }
 
-.export-actions{
-  display:flex;
+.export-actions {
+  display: flex;
   flex-direction: column;
   gap: 0.65rem;
   width: 100%;
   margin-top: 0.85rem;
 }
 
-.export-btn{
+.export-btn {
   appearance: none;
   width: 100%;
   padding: 0.65rem 1rem;
   border-radius: 999px;
   border: 1px solid var(--accent);
-  background: rgba(16, 19, 22, 0.65);
+  background: var(--bg-input-trans);
   color: var(--text-main);
   font: inherit;
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  transition: 
-      border-color 0.2s ease,
-      background-color 0.2s ease,
-      color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.25s ease,
+    color 0.2s ease;
 }
 
-.export-btn--secondary{
+.export-btn--secondary {
   border-color: var(--border-stone);
   color: var(--accent);
   font-weight: 500;
 }
 
-.export-btn:hover{
+.export-btn:hover {
   border-color: var(--accent);
   color: var(--text-main);
 }
 
 @media (min-width: 521px) {
-  .export-actions{
+  .export-actions {
     flex-direction: row;
     justify-content: center;
   }
 
-  .export-btn{
+  .export-btn {
     width: auto;
     min-width: 11rem;
   }
 }
 
-/* ===== Ergänzungen für Sprach- und Varianten-Karussell ===== */
-
-/* display:grid würde das hidden-Attribut sonst überschreiben */
 .carousel[hidden] {
   display: none;
 }
 
-/* Nur für Screenreader sichtbar (das echte h1 steckt im Sprach-Karussell) */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -340,7 +386,6 @@ textarea::placeholder {
   border: 0;
 }
 
-/* Sprach-Karussell sieht aus wie eine Überschrift: groß, Futhark-Schrift, keine Pille */
 .carousel--language .carousel-track {
   height: 5rem;
 }

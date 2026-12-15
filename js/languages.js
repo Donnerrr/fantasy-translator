@@ -32,7 +32,20 @@ export const languages = [
       headerFontFamily: '"Futhark", sans-serif',
       exportBackground: "./img/stone-bg.jpeg",
     },
-    variants: [elderFuthark, youngerFuthark, futhorc, mondrunen], // später: Angelsächsisch, Mondrunen
+    variants: [elderFuthark, youngerFuthark, futhorc],
+  },
+
+//Herr der Ringe /Mittelerde
+  {
+	id: "tolkien",
+	title: "Mittelerde",
+	defaults: {
+      theme: "tolkien",
+      fontFamily: '"BabelStoneMoonRunes", sans-serif',
+      headerFontFamily: '"Futhark", sans-serif',
+      exportBackground: "./img/stone-bg.jpeg",
+    },
+    variants: [mondrunen],
   },
 
   /*
