@@ -172,3 +172,5 @@ export function drawGlowLines(
 
   ctx.restore();
 }
+
+export const runeStyles = { engraved: drawEngravedLines, glow: drawGlowLines }
