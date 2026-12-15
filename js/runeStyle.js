@@ -105,8 +105,8 @@ export function drawGlowLines(ctx, lines, {x, startY, lineHeight, fontSize, font
   ctx.fillStyle = "#cfe3ff";
   ctx.shadowColor = "rgba(150, 190, 255, 0.9)";
   ctx.shadowBlur = fontSize * 0.25;
-  ctx.shadowBlur = fontsize * 0.5;
-  ctx.shadowBlur = fontsize * 0.75;
+  ctx.shadowBlur = fontSize * 0.5;
+  ctx.shadowBlur = fontSize * 0.75;
 
   let y = startY;
   for (const line of lines){
