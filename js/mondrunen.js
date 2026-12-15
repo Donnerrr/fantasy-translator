@@ -3,7 +3,7 @@ import { futhorc } from "./futhorc.js";
 export const mondrunen = {
     ...futhorc,
     title: "Mondrunen",
-    fontFamily: "BabelStoneMoonRunes", 'sans-serif',
+    fontFamily: '"BabelStoneMoonRunes", "BabelStoneRunic',
     exportStyle: "glow",
     description: "Mondrunen wurden von Tolkiens 'Der Hobbit' erfunden und basieren auf dem angelsächsischen Runen (Futhorc)."
 }
