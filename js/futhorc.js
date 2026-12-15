@@ -52,3 +52,12 @@ const futhorcMap = {
   ch: { rune: "ᚳ", name: "Cēn (Ersatz für CH)", laut: "ch", meaning: "Ersatzmapping: Cēn (für dunkles ch auch Hægl ᚻ möglich)" },
   ß: { rune: "ᛋᛋ", name: "Sigel + Sigel (Ersatz für ß)", laut: "ss", meaning: "Ersatzmapping: Doppel-Sigel für scharfes s" }
 };
+
+export const futhorc = {
+  title: "Futhorc (Angelsächsische Runen)",
+  map: futhorcMap,
+  multiChars: ["calc", "sch", "gar", "cw", "qu", "ea", "ia", "io", "ae", "oe", "ng", "th", "sh", "ch", "st",],
+  description:
+    "Das Angelsächsische Futhorc entwickelte sich ab dem 5. Jahrhunder aus dem älteren Futhark und wurde vor allem im altenglischen und altfriesischen Sprachraum genutzt. Es wuchs von 24 erst auf 29, in späten Handschriften sogar auf 33 Runen an. Für fehlende moderne Buchstaben wurden Runen mit ähnlichem Wortlaut gewählt.",
+  theme: "futhark",
+};
