@@ -1,4 +1,4 @@
-import { drawEngravedLines } from "./runeStyle.js";
+import { runeStyles } from "./runeStyle.js";
 
 function loadImage(src) {
   return new Promise((resolve, reject) => {
@@ -79,6 +79,7 @@ export async function exportTranslationAsPng({
     backgroundSrc = "./img/stone-bg.jpeg",
     mode = "original", //original | Tattoo
     filename = "runen-export.png",
+    runeStyle = "engraved"
 }) {
     if(!text || !text.trim()) return;
 
@@ -135,7 +136,7 @@ export async function exportTranslationAsPng({
         ctx.fillStyle = "rgba(216, 210, 197, 0.78)";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(watermark, canvas.width/2, canvas.height*0.928);
+        ctx.fillText(watermark, canvas.width/2, canvas.height*0.938);
         ctx.restore();
 
         //3. Mitte: eingravierte Runen + dezent der lateinische Text darunter
@@ -179,7 +180,8 @@ export async function exportTranslationAsPng({
         const blockHeight = runesHeight + gap + subLines.length * subLineHeight;
         const blockTop = canvas.height / 2 - blockHeight / 2;
 
-        drawEngravedLines(ctx, lines, {
+        const drawRunes = runeStyles[runeStyle] ?? runeStyles.engraved;
+        drawRunes(ctx, lines, {
             x: canvas.width / 2,
             startY: blockTop + lineHeight / 2,
             lineHeight,

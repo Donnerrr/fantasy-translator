@@ -96,3 +96,25 @@ export function drawEngravedLines(
 
   ctx.restore();
 }
+
+export function drawGlowLines(ctx, lines, {x, startY, lineHeight, fontSize, font}){
+  ctx.save();
+  ctx.font = font;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#cfe3ff";
+  ctx.shadowColor = "rgba(150, 190, 255, 0.9)";
+  ctx.shadowBlur = fontSize * 0.25;
+
+  let y = startY;
+  for (const line of lines){
+    ctx.fillText(line, x, y);
+    y += lineHeight;
+  }
+  ctx.restore();
+}
+
+export const runeStyles = {
+  engraved: drawEngravedLines,
+  glow: drawGlowLines,
+};

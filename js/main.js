@@ -104,6 +104,7 @@ const languageCarousel = createCarousel({
 // ---------- Export ----------
 function exportAs(mode, suffix) {
   const cfg = getConfig();
+  runeStyle: cfg.exportStyle,
 
   exportTranslationAsPng({
     text: outputText.textContent,
