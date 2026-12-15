@@ -90,7 +90,7 @@ const languageCarousel = createCarousel({
     language = selectedLanguage;
 
     // Untere Reihe nur zeigen, wenn es wirklich etwas zu wählen gibt.
-    variantCarouselEl.hidden = language.variants.length < 2;
+    variantCarouselEl.hidden = language.variants.length < 1;
 
     // Varianten der neuen Sprache ins untere Karussell laden.
     // Das löst dessen onSelect aus, und das ruft applyConfig() auf.
