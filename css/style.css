@@ -189,6 +189,12 @@ textarea::placeholder {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  container-type: inline-size;
+}
+
+#variantCarousel .carousel-track {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
 
 .carousel-item {
@@ -229,13 +235,13 @@ textarea::placeholder {
 
 /* Linker & rechter Nachbar */
 .carousel-item[data-offset="-1"] {
-  transform: translate(calc(-50% - 115%), -50%) scale(0.84);
+  transform: translate(calc(-50% - clamp(12.5rem, 34cqw, 17rem)), -50%) scale(0.84);
   opacity: 0.62;
   z-index: 2;
 }
 
 .carousel-item[data-offset="1"] {
-  transform: translate(calc(-50% + 115%), -50%) scale(0.84);
+  transform: translate(calc(-50% + clamp(12.5rem, 34cqw, 17rem)), -50%) scale(0.84);
   opacity: 0.62;
   z-index: 2;
 }
@@ -246,16 +252,6 @@ textarea::placeholder {
   pointer-events: none;
   transform: translate(-50%, -50%) scale(0.7);
   z-index: 1;
-}
-
-@media (max-width: 600px) {
-  .carousel-item[data-offset="-1"]{
-        transform: translate((-50% -90%), -50%) scale(0.84);
-
-  }
-  .carousel-item[data-offset="1"] {
-    transform: translate((-50% +50%), -90%) scale(0.84);
-  }
 }
 
 @media (max-width: 520px) {
