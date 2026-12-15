@@ -195,6 +195,9 @@ textarea::placeholder {
   position: absolute;
   top: 50%;
   left: 50%;
+  width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
   appearance: none;
   border: 1px solid var(--border-stone);
   border-radius: 999px;
@@ -217,6 +220,8 @@ textarea::placeholder {
   transform: translate(-50%, -50%) scale(1.06);
   opacity: 1;
   z-index: 3;
+  width: auto;
+  overflow: visible;
   color: var(--text-main);
   font-weight: 600;
   border-color: var(--accent);
