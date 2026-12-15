@@ -104,7 +104,7 @@ const languageCarousel = createCarousel({
 // ---------- Export ----------
 function exportAs(mode, suffix) {
   const cfg = getConfig();
-  runeStyle: cfg.exportStyle,
+  
 
   exportTranslationAsPng({
     text: outputText.textContent,
@@ -113,6 +113,7 @@ function exportAs(mode, suffix) {
     mode,
     runeFontFamily: cfg.fontFamily,
     headerFontFamily: cfg.headerFontFamily,
+    runeStyle: cfg.exportStyle,
     backgroundSrc: cfg.exportBackground,
     filename: `${cfg.title.toLowerCase().replace(/\s+/g, "-")}-${suffix}.png`,
   });

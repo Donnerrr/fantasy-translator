@@ -81,6 +81,7 @@ export async function exportTranslationAsPng({
     filename = "runen-export.png",
     runeStyle = "engraved"
 }) {
+    console.log("Stil:", runeStyle);
     if(!text || !text.trim()) return;
 
     // Schriften gezielt laden: fonts.ready wartet nur auf Schriften, die auf der Seite
