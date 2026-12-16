@@ -41,7 +41,7 @@ export const languages = [
 	title: "Mittelerde",
 	defaults: {
       theme: "tolkien",
-      fontFamily: '"BabelStoneMoonRunes", sans-serif',
+      fontFamily: '"CinzelDecorative", sans-serif',
       headerFontFamily: '"CinzelDecorative", sans-serif',
       exportBackground: "./img/stone-bg.webp",
     },
