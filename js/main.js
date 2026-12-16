@@ -151,3 +151,16 @@ inputText.addEventListener("input", () => {
 
 // ---------- Start ----------
 languageCarousel.setItems(languages);
+
+
+// Hintergrundbilder aller Themes vorladen, damit der Wechsel sofort klappt
+window.addEventListener("load", () => {
+  const themeBackgrounds = [
+    "./img/IMG_2890.webp",
+    "./img/IMG_2986.webp",
+  ];
+  themeBackgrounds.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+});
