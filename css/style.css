@@ -14,6 +14,7 @@ body[data-theme="futhark"] {
   --bg-overlay-top: rgba(20, 23, 26, 0.82);
   --bg-overlay-bottom: rgba(20, 23, 26, 0.88);
   --font-output: "BabelStoneRunic", sans-serif;
+  --font-heading: "Futhark", system-ui, sans-serif;
 }
 
 /* Tolkien / Mittelerde: Moria & Ithildin-Mondlicht */
@@ -31,6 +32,7 @@ body[data-theme="tolkien"] {
   --bg-overlay-top: rgba(10, 16, 24, 0.82);
   --bg-overlay-bottom: rgba(8, 13, 20, 0.9);
   --font-output: "BabelStoneMoonRunes", "BabelStoneRunic", sans-serif;
+  --font-heading: "CinzelDecorative", serif;
 }
 
 /* Bruchtal / Lothlórien (Elbisch / Tengwar) */
@@ -138,7 +140,7 @@ main {
 }
 
 h1 {
-  font-family: "Futhark", system-ui, sans-serif;
+  font-family: var(--font-heading);
   margin-top: 0;
   letter-spacing: 0.02em;
   text-align: center;
@@ -419,7 +421,7 @@ textarea::placeholder {
 
 .carousel--language .carousel-item,
 .carousel--language .carousel-item[data-offset="0"] {
-  font-family: "Futhark", system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.4rem, 6.4vw, 2.2rem);
   font-weight: 700;
   letter-spacing: 0.02em;
