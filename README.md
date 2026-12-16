@@ -35,20 +35,44 @@ Ein interaktiver Web-Translator für historische Runenreihen und fantastische Sc
 
 ## 🗂️ Projektstruktur
 
-```text
-fantasy-translator/
-├── index.html              # Grundstruktur & Semantik
-├── css/
-│   └── style.css           # Themes, Layout & Karussell-Animationen
-├── fonts/
-│   ├── licenses/           # Schriftarten-Lizenzen
-│   └── ...                 # Eingebundene Webfonts (BabelStone, Cinzel, Viking)
-├── img/                    # Theme-Hintergründe
-└── js/
-    ├── main.js             # App-Steuerung, Events & Export-Vorschau
-    ├── languages.js        # Konfiguration der Kategorien & Defaults
-    ├── translator.js       # Übersetzungslogik inkl. Multi-Character-Erkennung
-    ├── carousel.js         # Wiederverwendbare Karussell-Komponente (inkl. Touch)
-    ├── exporter.js         # Canvas-Rendering & Download-Handling
-    ├── runeStyle.js        # Gravur- und Leuchteffekte (Engraved & Glow)
-    └── ...                 # Einzelne Sprach- & Runen-Mappings (futhark, mondrunen, etc.)
+    fantasy-translator/
+    ├── index.html              # Grundstruktur & Semantik
+    ├── css/
+    │   └── style.css           # Themes, Layout & Karussell-Animationen
+    ├── fonts/
+    │   ├── licenses/           # Schriftarten-Lizenzen
+    │   └── ...                 # Eingebundene Webfonts (BabelStone, Cinzel, Viking)
+    ├── img/                    # Theme-Hintergründe
+    └── js/
+        ├── main.js             # App-Steuerung, Events & Export-Vorschau
+        ├── languages.js        # Konfiguration der Kategorien & Defaults
+        ├── translator.js       # Übersetzungslogik inkl. Multi-Character-Erkennung
+        ├── carousel.js         # Wiederverwendbare Karussell-Komponente (inkl. Touch)
+        ├── exporter.js         # Canvas-Rendering & Download-Handling
+        ├── runeStyle.js        # Gravur- und Leuchteffekte (Engraved & Glow)
+        └── ...                 # Einzelne Sprach- & Runen-Mappings (futhark, mondrunen, etc.)
+
+---
+
+## 🚀 Lokal ausführen
+
+Da das Projekt ES-Module (`import`/`export`) verwendet, sollte es über einen lokalen Webserver geöffnet werden (nicht direkt per `file://`):
+
+    # Repository klonen
+    git clone [https://github.com/Donnerrr/fantasy-translator.git](https://github.com/Donnerrr/fantasy-translator.git)
+    cd fantasy-translator
+
+    # Beispiel mit Python oder Node
+    npx serve .
+    # oder: python3 -m http.server 8080
+
+Anschließend im Browser `http://localhost:8080` (bzw. den angezeigten Port) aufrufen.
+
+---
+
+## 🎨 Eigene Sprache hinzufügen
+
+Neue Schriftsysteme lassen sich modular ergänzen:
+1. Eine neue Mapping-Datei unter `js/` anlegen (mit `title`, `fontFamily`, `theme`, `map`, optional `multiChars` und `description`).
+2. In `js/languages.js` importieren und einer bestehenden oder neuen Kategorie zuweisen.
+3. Optional ein passendes `body[data-theme="..."]` in `css/style.css` definieren.
