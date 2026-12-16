@@ -47,12 +47,11 @@ function triggerBlobDownload(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
-async function finishCanvasExport(canvas, filename) {
-  const blob = await new Promise((resolve) => {
-    canvas.toBlob((b) => resolve(b), "image/png");
-  });
-  if (!blob) return;
+function canvasToBlob(canvas) {
+  return new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/png"));
+}
 
+export async function saveBlob(blob, filename) {
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   const file = new File([blob], filename, { type: "image/png" });
 
@@ -64,7 +63,6 @@ async function finishCanvasExport(canvas, filename) {
       if (err && err.name === "AbortError") return;
     }
   }
-
   triggerBlobDownload(blob, filename);
 }
 
@@ -237,5 +235,5 @@ export async function exportTranslationAsPng({
         }
     }
 
-        await finishCanvasExport(canvas, filename);
+        return { blob: await canvasToBlob(canvas), filename };
 }

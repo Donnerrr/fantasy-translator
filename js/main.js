@@ -2,6 +2,7 @@ import { languages } from "./languages.js";
 import { translateLanguage } from "./translator.js";
 import { exportTranslationAsPng } from "./exporter.js";
 import { createCarousel } from "./carousel.js";
+import { exportTranslationAsPng, saveBlob } from "./exporter.js";
 
 // ---------- HTML-Elemente ----------
 const inputText = document.getElementById("inputText");
@@ -11,10 +12,15 @@ const languageDescription = document.getElementById("languageDescription");
 const exportOriginalBtn = document.getElementById("exportOriginalBtn");
 const exportTattooBtn = document.getElementById("exportTattooBtn");
 const variantCarouselEl = document.getElementById("variantCarousel");
+const previewDialog = document.getElementById("previewDialog");
+const previewImg = document.getElementById("previewImg");
+
 
 // ---------- Zustand ----------
 let language = languages[0]; // aktive Sprache, z. B. "Runenreihen"
 let variant = language.variants[0]; // aktive Variante, z. B. "Älteres Futhark"
+let pendingExport = null;
+let previewUrl = null;
 
 // Merkt sich pro Sprache die zuletzt gewählte Variante.
 // Beispiel: Du stellst Jüngeres Futhark ein, wechselst zu einer anderen Sprache
@@ -102,22 +108,30 @@ const languageCarousel = createCarousel({
 });
 
 // ---------- Export ----------
-function exportAs(mode, suffix) {
+async function exportAs(mode, suffix) {
   const cfg = getConfig();
-  
-
-  exportTranslationAsPng({
-    text: outputText.textContent,
-    subText: inputText.value,
-    seriesTitle: cfg.title,
-    mode,
-    runeFontFamily: cfg.fontFamily,
-    headerFontFamily: cfg.headerFontFamily,
-    runeStyle: cfg.exportStyle,
-    backgroundSrc: cfg.exportBackground,
-    filename: `${cfg.title.toLowerCase().replace(/\s+/g, "-")}-${suffix}.png`,
+  const result = await exportTranslationAsPng({
+    // … deine bisherigen Optionen unverändert …
   });
+  if (!result) return; // leerer Text
+
+  pendingExport = result;
+  previewUrl = URL.createObjectURL(result.blob);
+  previewImg.src = previewUrl;
+  previewDialog.showModal();
 }
+
+document.getElementById("previewSaveBtn").addEventListener("click", () => {
+  if (pendingExport) saveBlob(pendingExport.blob, pendingExport.filename);
+});
+document.getElementById("previewCloseBtn").addEventListener("click", () => previewDialog.close());
+
+// Wird bei "Schließen" und bei Esc ausgelöst und räumt auf
+previewDialog.addEventListener("close", () => {
+  URL.revokeObjectURL(previewUrl);
+  previewImg.removeAttribute("src");
+  pendingExport = null;
+});
 
 exportOriginalBtn.addEventListener("click", () => exportAs("original", "bild"));
 exportTattooBtn.addEventListener("click", () => exportAs("tattoo", "tattoo"));
