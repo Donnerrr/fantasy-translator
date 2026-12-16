@@ -76,7 +76,7 @@ export async function exportTranslationAsPng({
     runeFontFamily = '"BabelStoneRunic", sans-serif',
     uiFontFamily = "system-ui, sans-serif",
     headerFontFamily = '"Futhark", sans-serif',
-    backgroundSrc = "./img/stone-bg.jpeg",
+    backgroundSrc = "./img/stone-bg.webp",
     mode = "original", //original | Tattoo
     filename = "runen-export.png",
     runeStyle = "engraved"

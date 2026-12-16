@@ -8,7 +8,7 @@ body[data-theme="futhark"] {
   --text-muted: #9aa2a8;
   --accent: #c89b54;
   --border-stone: #323a42;
-  --bg-image: url("../img/IMG_2890.png");
+  --bg-image: url("../img/IMG_2890.webp");
   --bg-surface-trans: rgba(30, 35, 40, 0.72);
   --bg-input-trans: rgba(16, 19, 22, 0.78);
   --bg-overlay-top: rgba(20, 23, 26, 0.82);
@@ -25,7 +25,7 @@ body[data-theme="tolkien"] {
   --text-muted: #8a9db0;
   --accent: #7cc6ff;
   --border-stone: #263749;
-  --bg-image: url("../img/IMG_2986.png");
+  --bg-image: url("../img/IMG_2986.webp");
   --bg-surface-trans: rgba(20, 30, 41, 0.76);
   --bg-input-trans: rgba(9, 14, 20, 0.82);
   --bg-overlay-top: rgba(10, 16, 24, 0.82);
