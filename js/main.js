@@ -1,6 +1,5 @@
 import { languages } from "./languages.js";
 import { translateLanguage } from "./translator.js";
-import { exportTranslationAsPng } from "./exporter.js";
 import { createCarousel } from "./carousel.js";
 import { exportTranslationAsPng, saveBlob } from "./exporter.js";
 
@@ -111,7 +110,15 @@ const languageCarousel = createCarousel({
 async function exportAs(mode, suffix) {
   const cfg = getConfig();
   const result = await exportTranslationAsPng({
-    // … deine bisherigen Optionen unverändert …
+    text: outputText.textContent,
+    subText: inputText.value,
+    seriesTitle: cfg.title,
+    mode,
+    runeFontFamily: cfg.fontFamily,
+    headerFontFamily: cfg.headerFontFamily,
+    runeStyle: cfg.exportStyle,
+    backgroundSrc: cfg.exportBackground,
+    filename: `${cfg.title.toLowerCase().replace(/\s+/g, "-")}-${suffix}.png`,
   });
   if (!result) return; // leerer Text
 
