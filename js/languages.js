@@ -42,7 +42,7 @@ export const languages = [
 	defaults: {
       theme: "tolkien",
       fontFamily: '"BabelStoneMoonRunes", sans-serif',
-      headerFontFamily: '"Futhark", sans-serif',
+      headerFontFamily: '"CinzelDecorative", sans-serif',
       exportBackground: "./img/stone-bg.webp",
     },
     variants: [mondrunen],
