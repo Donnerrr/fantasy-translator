@@ -167,7 +167,7 @@ export const tengwarBlackSpeech = {
   description:
     "Tengwar im Modus der Schwarzen Sprache (bekannt von der Inschrift des Einen Rings, z. B. „Ash nazg durbatulûk“). Vokale sitzen als Tehtar über Zeichen oder auf dem kurzen Träger (Telco).",
   fontFamily: '"Constructium", sans-serif',
-  theme: "tolkien",
+  theme: "mordor",
   exportStyle: "glow",
   copyWarning: true,
 };
