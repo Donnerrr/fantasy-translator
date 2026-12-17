@@ -3,7 +3,7 @@ import { youngerFuthark } from "./youngerFuthark.js";
 import { futhorc } from "./futhorc.js";
 import { mondrunen } from "./mondrunen.js";
 import { cirth } from "./cirth-erebor.js";
-import { cirthDseron } from "./cirth-daeron.js";
+import { cirthDaeron } from "./cirth-daeron.js";
 
 /*
   Jede Sprache hat:
