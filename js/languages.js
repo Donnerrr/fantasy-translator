@@ -7,6 +7,7 @@ import { cirthDaeron } from "./cirth-daeron.js";
 import { tengwarBeleriand } from "./tengwarBeleriand.js";
 import { tengwarQuenya } from "./tengwar-quenya.js";
 import { tengwarSindarin } from "./tengwar-sindarin.js";
+import { tengwarBlackSpeech } from "./tengwar-black-speech.js";
 
 
 /*
@@ -51,7 +52,7 @@ export const languages = [
       headerFontFamily: '"CinzelDecorative", sans-serif',
       exportBackground: "./img/stone-bg.webp",
     },
-    variants: [mondrunen, cirth, cirthDaeron, tengwarBeleriand, tengwarQuenya, tengwarSindarin],
+    variants: [mondrunen, cirth, cirthDaeron, tengwarBeleriand, tengwarQuenya, tengwarSindarin, tengwarBlackSpeech],
   },
 
   /*
