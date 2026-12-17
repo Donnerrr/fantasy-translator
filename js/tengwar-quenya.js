@@ -86,7 +86,7 @@ function translateQuenyaTehtar(text) {
       if (lastConsonant) {
         result += lastConsonant.rune;
         details.push({
-          input: lastConsonant.raw,
+          char: lastConsonant.raw,
           rune: lastConsonant.rune,
           name: lastConsonant.name,
           laut: lastConsonant.laut,
@@ -99,7 +99,7 @@ function translateQuenyaTehtar(text) {
         const combined = lastConsonant.rune + token.rune;
         result += combined;
         details.push({
-          input: `${lastConsonant.raw} + ${token.raw}`,
+          char: `${lastConsonant.raw} + ${token.raw}`,
           rune: combined,
           name: `${lastConsonant.name} + ${token.name}`,
           laut: lastConsonant.laut + token.laut,
@@ -110,7 +110,7 @@ function translateQuenyaTehtar(text) {
         const combined = SHORT_CARRIER + token.rune;
         result += combined;
         details.push({
-          input: token.raw,
+          char: token.raw,
           rune: combined,
           name: `Träger + ${token.name}`,
           laut: token.laut,
@@ -121,7 +121,7 @@ function translateQuenyaTehtar(text) {
       if (lastConsonant) {
         result += lastConsonant.rune;
         details.push({
-          input: lastConsonant.raw,
+          char: lastConsonant.raw,
           rune: lastConsonant.rune,
           name: lastConsonant.name,
           laut: lastConsonant.laut,
@@ -136,7 +136,7 @@ function translateQuenyaTehtar(text) {
   if (lastConsonant) {
     result += lastConsonant.rune;
     details.push({
-      input: lastConsonant.raw,
+      char: lastConsonant.raw,
       rune: lastConsonant.rune,
       name: lastConsonant.name,
       laut: lastConsonant.laut,
@@ -144,7 +144,7 @@ function translateQuenyaTehtar(text) {
     });
   }
 
-  return { text: result, details };
+  return { runeText: result, details };
 }
 
 export const tengwarQuenya = {

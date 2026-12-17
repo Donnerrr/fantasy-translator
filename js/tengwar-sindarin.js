@@ -87,7 +87,7 @@ function translateSindarinTehtar(text) {
         const carrierRune = SHORT_CARRIER + pendingVowel.rune;
         result += carrierRune;
         details.push({
-          input: pendingVowel.raw,
+          char: pendingVowel.raw,
           rune: carrierRune,
           name: `Träger + ${pendingVowel.name}`,
           laut: pendingVowel.laut,
@@ -100,7 +100,7 @@ function translateSindarinTehtar(text) {
         const combined = token.rune + pendingVowel.rune;
         result += combined;
         details.push({
-          input: `${pendingVowel.raw} + ${token.raw}`,
+          char: `${pendingVowel.raw} + ${token.raw}`,
           rune: combined,
           name: `${token.name} + ${pendingVowel.name}`,
           laut: pendingVowel.laut + token.laut,
@@ -110,7 +110,7 @@ function translateSindarinTehtar(text) {
       } else {
         result += token.rune;
         details.push({
-          input: token.raw,
+          char: token.raw,
           rune: token.rune,
           name: token.name,
           laut: token.laut,
@@ -122,7 +122,7 @@ function translateSindarinTehtar(text) {
         const carrierRune = SHORT_CARRIER + pendingVowel.rune;
         result += carrierRune;
         details.push({
-          input: pendingVowel.raw,
+          char: pendingVowel.raw,
           rune: carrierRune,
           name: `Träger + ${pendingVowel.name}`,
           laut: pendingVowel.laut,
@@ -138,7 +138,7 @@ function translateSindarinTehtar(text) {
     const carrierRune = SHORT_CARRIER + pendingVowel.rune;
     result += carrierRune;
     details.push({
-      input: pendingVowel.raw,
+      char: pendingVowel.raw,
       rune: carrierRune,
       name: `Träger + ${pendingVowel.name}`,
       laut: pendingVowel.laut,
@@ -146,7 +146,7 @@ function translateSindarinTehtar(text) {
     });
   }
 
-  return { text: result, details };
+  return { runeText: result, details };
 }
 
 export const tengwarSindarin = {
