@@ -141,6 +141,14 @@ main {
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Constructium";
+  src: url("../fonts/Constructium-subset.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 h1 {
   font-family: var(--font-heading);
   margin-top: 0;

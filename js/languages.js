@@ -2,6 +2,7 @@ import { elderFuthark } from "./elderfuthark.js";
 import { youngerFuthark } from "./youngerFuthark.js";
 import { futhorc } from "./futhorc.js";
 import { mondrunen } from "./mondrunen.js";
+import { cirth } from "./cirth.js";
 
 /*
   Jede Sprache hat:
@@ -45,7 +46,7 @@ export const languages = [
       headerFontFamily: '"CinzelDecorative", sans-serif',
       exportBackground: "./img/stone-bg.webp",
     },
-    variants: [mondrunen],
+    variants: [mondrunen, cirth],
   },
 
   /*
