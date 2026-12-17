@@ -159,4 +159,5 @@ export const tengwarSindarin = {
   fontFamily: '"Constructium", sans-serif',
   theme: "elvish",
   exportStyle: "glow",
+  exportBackground: "./img/wood-bg.webp",
 };

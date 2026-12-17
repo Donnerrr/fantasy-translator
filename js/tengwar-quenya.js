@@ -157,4 +157,5 @@ export const tengwarQuenya = {
   fontFamily: '"Constructium", sans-serif',
   theme: "elvish",
   exportStyle: "glow",
+  exportBackground: "./img/wood-bg.webp",
 };

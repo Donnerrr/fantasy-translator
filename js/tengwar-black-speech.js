@@ -169,5 +169,6 @@ export const tengwarBlackSpeech = {
   fontFamily: '"Constructium", sans-serif',
   theme: "mordor",
   exportStyle: "glow",
+  exportBackground: "./img/metal-bg.webp",
   copyWarning: true,
 };
