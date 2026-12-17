@@ -46,10 +46,14 @@ body[data-theme="elvish"] {
   --text-muted: #93a39a;
   --accent: #b8d4a3;
   --border-stone: #2b3d35;
+  --bg-image: url("../img/middleearth-bg.webp");
+  --bg-mobile-image: url("../img/river-mobile-bg.webp");
   --bg-surface-trans: rgba(24, 36, 31, 0.76);
   --bg-input-trans: rgba(11, 17, 14, 0.82);
   --bg-overlay-top: rgba(14, 22, 18, 0.82);
   --bg-overlay-bottom: rgba(11, 18, 15, 0.9);
+  --font-output: "CinzelDecorative", sans-serif;
+  --font-heading: "CinzelDecorative", serif; 
 }
 
 /* Aurebesh / Sci-Fi */
