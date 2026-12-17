@@ -56,6 +56,32 @@ body[data-theme="elvish"] {
   --font-heading: "CinzelDecorative", serif; 
 }
 
+/* Mordor / Schwarze Sprache: Obsidian & Ring-Glut */
+body[data-theme="mordor"] {
+--bg-page: #0d0908;
+--bg-surface: #1a1110;
+--bg-input: #090606;
+--text-main: #f0e3da;
+--text-muted: #a68c82;
+--accent: #ff5e2b;
+--border-stone: #3d211c;
+--bg-image: url("../img/mordor-bg.webp");
+--bg-mobile-image: url("../img/mordor-mobile-bg.webp");
+--bg-surface-trans: rgba(26, 17, 16, 0.78);
+--bg-input-trans: rgba(9, 6, 6, 0.84);
+--bg-overlay-top: rgba(18, 8, 6, 0.82);
+--bg-overlay-bottom: rgba(10, 5, 4, 0.92);
+--font-output: "Constructium", sans-serif;
+--font-heading: "CinzelDecorative", serif;
+}
+/* Dezenter Feuerschimmer auf der Ausgabe im Mordor-Theme */
+body[data-theme="mordor"] #outputText {
+text-shadow:
+0 0 10px rgba(255, 94, 43, 0.55),
+0 0 22px rgba(204, 41, 0, 0.35);
+}
+
+
 /* Aurebesh / Sci-Fi */
 body[data-theme="aurebesh"] {
   --bg-page: #0d131a;
