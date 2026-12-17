@@ -170,7 +170,7 @@ const tengwarMap = {
 };
 
 export const tengwarBeleriand = {
-  title: "Tengwar (Beleriand)",
+  title: "Beleriand",
   map: tengwarMap,
   // Längere Kombinationen zuerst, jeder Eintrag muss auch in der map stehen!
   multiChars: ["sch", "ch", "ck", "qu", "th", "dh", "ng", "ph", "ts", "tz", "mh", "hw"],

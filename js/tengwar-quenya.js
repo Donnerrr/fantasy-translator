@@ -148,7 +148,7 @@ function translateQuenyaTehtar(text) {
 }
 
 export const tengwarQuenya = {
-  title: "Tengwar (Quenya)",
+  title: "Quenya",
   map: { ...consonantMap, ...tehtarMap },
   multiChars,
   customTranslate: translateQuenyaTehtar,

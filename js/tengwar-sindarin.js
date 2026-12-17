@@ -150,7 +150,7 @@ function translateSindarinTehtar(text) {
 }
 
 export const tengwarSindarin = {
-  title: "Tengwar (Sindarin)",
+  title: "Sindarin",
   map: { ...consonantMap, ...tehtarMap },
   multiChars,
   customTranslate: translateSindarinTehtar,

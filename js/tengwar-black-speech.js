@@ -160,7 +160,7 @@ function translateBlackSpeechTehtar(text) {
 }
 
 export const tengwarBlackSpeech = {
-  title: "Tengwar (Schwarze Sprache)",
+  title: "Schwarze Sprache",
   map: { ...consonantMap, ...tehtarMap },
   multiChars,
   customTranslate: translateBlackSpeechTehtar,
