@@ -125,6 +125,9 @@ export async function exportTranslationAsPng({
         }
         ctx.fillStyle = "#d8d2c5";
         ctx.textAlign = "center";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 2;
         ctx.fillText(seriesTitle.toUpperCase(), canvas.width/2, canvas.height*0.075);
         ctx.restore();
 

@@ -178,4 +178,146 @@ export function drawGlowLines(
   ctx.restore();
 }
 
-export const runeStyles = { engraved: drawEngravedLines, glow: drawGlowLines }
+
+export function drawGlowLines(
+  ctx,
+  lines,
+  {
+    x,
+    startY,
+    lineHeight,
+    fontSize,
+    font,
+    makeCanvas = defaultMakeCanvas,
+    colors = {
+      shadow: "rgba(0, 14, 34, 0.75)",
+      shadowGlow: "rgba(0, 10, 26, 0.85)",
+      ambientShadow: "rgba(0, 145, 255, 0.38)",
+      ambientFill: "rgba(25, 165, 255, 0.2)",
+      haloShadow: "rgba(0, 165, 255, 0.9)",
+      haloFill: "#38b8ff",
+      coreShadow: "rgba(135, 225, 255, 0.9)",
+      coreFill: "#eaf9ff",
+      innerShadow: "rgba(0, 60, 130, 0.36)",
+      highlight: "rgba(220, 246, 255, 0.55)",
+    },
+  }
+) {
+  const w = ctx.canvas.width;
+  const h = ctx.canvas.height;
+  if (!w || !h) return;
+
+  const d = Math.max(1, Math.round(fontSize * 0.02));
+  const blurScale = Math.min(fontSize, 150);
+
+  function paint(c, mode, dx = 0, dy = 0) {
+    let y = startY;
+    for (const line of lines) {
+      if (mode === "stroke") c.strokeText(line, x + dx, y + dy);
+      else c.fillText(line, x + dx, y + dy);
+      y += lineHeight;
+    }
+  }
+
+  function setup(c) {
+    c.font = font;
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.lineJoin = "round";
+  }
+
+  ctx.save();
+  setup(ctx);
+
+  // 1. Dunkler Untergrund-Schatten für Tiefe im Stein/Holz
+  ctx.lineWidth = d * 2;
+  ctx.strokeStyle = colors.shadow;
+  ctx.shadowColor = colors.shadowGlow;
+  ctx.shadowBlur = blurScale * 0.12;
+  paint(ctx, "stroke", d * 0.5, d * 0.7);
+
+  // 2. Weites Umgebungslicht
+  ctx.shadowColor = colors.ambientShadow;
+  ctx.shadowBlur = blurScale * 0.65;
+  ctx.fillStyle = colors.ambientFill;
+  paint(ctx, "fill");
+
+  // 3. Kräftigerer Hof direkt um die Rune
+  ctx.shadowColor = colors.haloShadow;
+  ctx.shadowBlur = blurScale * 0.28;
+  ctx.fillStyle = colors.haloFill;
+  paint(ctx, "fill");
+
+  // 4. Heller Kern
+  ctx.shadowColor = colors.coreShadow;
+  ctx.shadowBlur = blurScale * 0.08;
+  ctx.fillStyle = colors.coreFill;
+  paint(ctx, "fill");
+
+  // 5. Innenschatten für Tiefe
+  ctx.shadowColor = "transparent";
+  ctx.shadowBlur = 0;
+
+  const inner = makeCanvas(w, h);
+  const ic = inner.getContext("2d");
+  setup(ic);
+
+  ic.fillStyle = colors.innerShadow;
+  ic.fillRect(0, 0, w, h);
+  ic.globalCompositeOperation = "destination-out";
+  ic.fillStyle = "#000";
+  paint(ic, "fill", d, d);
+  ic.globalCompositeOperation = "destination-in";
+  paint(ic, "fill");
+  ctx.drawImage(inner, 0, 0);
+
+  // 6. Feine helle Kante oben links
+  ctx.lineWidth = Math.max(1, d * 0.5);
+  ctx.strokeStyle = colors.highlight;
+  paint(ctx, "stroke", -d * 0.3, -d * 0.3);
+
+  ctx.restore();
+}
+
+export function drawElvishGlowLines(ctx, lines, options) {
+  return drawGlowLines(ctx, lines, {
+    ...options,
+    colors: {
+      shadow: "rgba(18, 12, 6, 0.85)",
+      shadowGlow: "rgba(10, 6, 2, 0.9)",
+      ambientShadow: "rgba(218, 178, 92, 0.4)",
+      ambientFill: "rgba(218, 178, 92, 0.18)",
+      haloShadow: "rgba(226, 190, 108, 0.85)",
+      haloFill: "#e3c582",
+      coreShadow: "rgba(255, 240, 198, 0.9)",
+      coreFill: "#fff8e6",
+      innerShadow: "rgba(92, 62, 18, 0.38)",
+      highlight: "rgba(255, 248, 224, 0.65)",
+    },
+  });
+}
+
+export function drawMordorGlowLines(ctx, lines, options) {
+  return drawGlowLines(ctx, lines, {
+    ...options,
+    colors: {
+      shadow: "rgba(20, 4, 0, 0.88)",
+      shadowGlow: "rgba(12, 2, 0, 0.92)",
+      ambientShadow: "rgba(204, 41, 0, 0.5)",
+      ambientFill: "rgba(255, 68, 0, 0.22)",
+      haloShadow: "rgba(255, 94, 43, 0.95)",
+      haloFill: "#ff5e2b",
+      coreShadow: "rgba(255, 190, 110, 0.92)",
+      coreFill: "#ffe6bd",
+      innerShadow: "rgba(110, 20, 0, 0.42)",
+      highlight: "rgba(255, 228, 180, 0.65)",
+    },
+  });
+}
+
+export const runeStyles = {
+  engraved: drawEngravedLines,
+  glow: drawGlowLines,
+  elvishGlow: drawElvishGlowLines,
+  mordorGlow: drawMordorGlowLines,
+};

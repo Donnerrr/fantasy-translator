@@ -156,6 +156,6 @@ export const tengwarQuenya = {
     "Klassischer Quenya-Modus (Hochelbisch) mit Tehtar-Vokalzeichen: Die Vokale wandern als Punkte oder Häkchen über den jeweils vorherigen Konsonanten. Steht ein Vokal am Wortanfang, sitzt er auf einem kurzen Träger (Telco).",
   fontFamily: '"Constructium", sans-serif',
   theme: "elvish",
-  exportStyle: "glow",
+  exportStyle: "elvishGlow",
   exportBackground: "./img/wood-bg.webp",
 };

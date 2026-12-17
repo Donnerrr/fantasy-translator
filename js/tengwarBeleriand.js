@@ -178,5 +178,5 @@ export const tengwarBeleriand = {
     "Die Tengwar sind Feanors geschwungene Elbenschrift aus Mittelerde. Der hier verwendete Beleriand-Modus (bekannt vom Westtor Morias) nutzt für Vokale eigenständige Buchstaben statt übergesetzter Zeichen. Fehlende Laute werden kombiniert: ä als a+e, ö als o+e, ü als u+e, x als k+s, z/tz als t+s, c/ck wie k, ph wie f und q/qu als kw.",
   fontFamily: '"Constructium", sans-serif',
   theme: "elvish",
-  exportStyle: "glow",
+  exportStyle: "elvishGlow",
 };

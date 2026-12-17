@@ -158,6 +158,6 @@ export const tengwarSindarin = {
     "Klassischer Sindarin-Modus (Grauelbisch) mit Tehtar-Vokalzeichen: Die Vokale wandern als Punkte oder Häkchen über den jeweils nächsten Konsonanten. Steht am Wortende kein Konsonant, sitzen sie auf einem kurzen Träger (Telco).",
   fontFamily: '"Constructium", sans-serif',
   theme: "elvish",
-  exportStyle: "glow",
+  exportStyle: "elvishGlow",
   exportBackground: "./img/wood-bg.webp",
 };
