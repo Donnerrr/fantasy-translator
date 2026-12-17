@@ -1,4 +1,7 @@
 export function translateLanguage(input, languageData) {
+     if (typeof languageData.customTranslate === "function") {
+  return languageData.customTranslate(input);
+}
   const normalizedInput = languageData.caseSensitive ? input : input.toLowerCase();
   const map = languageData.map ?? {}; // map: null = Text bleibt, nur die Schrift wechselt
   const multiChars = languageData.multiChars || [];

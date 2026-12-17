@@ -4,6 +4,10 @@ import { futhorc } from "./futhorc.js";
 import { mondrunen } from "./mondrunen.js";
 import { cirth } from "./cirth-erebor.js";
 import { cirthDaeron } from "./cirth-daeron.js";
+import { tengwarBeleriand } from "./tengwarBeleriand.js";
+import { tengwarQuenya } from "./tengwar-quenya.js";
+import { tengwarSindarin } from "./tengwar-sindarin.js";
+
 
 /*
   Jede Sprache hat:
@@ -47,7 +51,7 @@ export const languages = [
       headerFontFamily: '"CinzelDecorative", sans-serif',
       exportBackground: "./img/stone-bg.webp",
     },
-    variants: [mondrunen, cirth, cirthDaeron],
+    variants: [mondrunen, cirth, cirthDaeron, tengwarBeleriand, tengwarQuenya, tengwarSindarin],
   },
 
   /*
