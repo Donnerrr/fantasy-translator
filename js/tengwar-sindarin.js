@@ -5,13 +5,10 @@
   Vokale (Tehtar) werden als kleine Diakritika ÜBER den NÄCHSTEN Konsonanten gesetzt.
   Folgt am Wortende oder nach einem weiteren Vokal kein Konsonant, stehen sie
   auf dem kurzen Vokalträger (Telco, U+E02E).
-
-  Die Zeichen liegen im Unicode-Privatbereich (CSUR) der Schrift Constructium.
 */
 
 const SHORT_CARRIER = "\uE02E"; // Telco
 
-// Tehtar (Vokalzeichen über dem Konsonanten) in Constructium CSUR
 const tehtarMap = {
   a: { rune: "\uE040", name: "Tehta a (3 Punkte)", laut: "a" },
   e: { rune: "\uE042", name: "Tehta e (Akut)", laut: "e" },
@@ -21,7 +18,6 @@ const tehtarMap = {
   y: { rune: "\uE04A", name: "Tehta y (2 Punkte)", laut: "y/ü" },
 };
 
-// Konsonanten (Tengwar) in Constructium CSUR
 const consonantMap = {
   t: { rune: "\uE000", name: "Tinco", laut: "t" },
   p: { rune: "\uE001", name: "Parma", laut: "p" },
@@ -53,17 +49,12 @@ const consonantMap = {
 
 const multiChars = ["sch", "ch", "ck", "qu", "th", "dh", "ng", "ph"];
 
-/**
- * Zerlegt Text in Tokens (Konsonanten, Vokale, Sonstiges) und
- * setzt Vokale (Tehtar) im Sindarin-Modus über den NÄCHSTEN Konsonanten.
- */
 function translateSindarinTehtar(text) {
-  const input = text.toLowerCase();
+  const input = String(text ?? "").toLowerCase();
   const tokens = [];
   let i = 0;
 
   while (i < input.length) {
-    // Erst mehrbuchstabige Kombinationen prüfen
     let matched = false;
     for (const seq of multiChars) {
       if (input.startsWith(seq, i)) {
@@ -92,11 +83,12 @@ function translateSindarinTehtar(text) {
 
   for (const token of tokens) {
     if (token.type === "vowel") {
-      // Falls bereits ein Vokal wartet, den vorherigen auf einen Träger setzen
       if (pendingVowel) {
-        result += SHORT_CARRIER + pendingVowel.rune;
+        const carrierRune = SHORT_CARRIER + pendingVowel.rune;
+        result += carrierRune;
         details.push({
-          rune: SHORT_CARRIER + pendingVowel.rune,
+          input: pendingVowel.raw,
+          rune: carrierRune,
           name: `Träger + ${pendingVowel.name}`,
           laut: pendingVowel.laut,
           meaning: "Vokal auf kurzem Träger (Telco).",
@@ -105,10 +97,10 @@ function translateSindarinTehtar(text) {
       pendingVowel = token;
     } else if (token.type === "consonant") {
       if (pendingVowel) {
-        // Vokal wird AUF diesen Konsonanten gesetzt
         const combined = token.rune + pendingVowel.rune;
         result += combined;
         details.push({
+          input: `${pendingVowel.raw} + ${token.raw}`,
           rune: combined,
           name: `${token.name} + ${pendingVowel.name}`,
           laut: pendingVowel.laut + token.laut,
@@ -118,6 +110,7 @@ function translateSindarinTehtar(text) {
       } else {
         result += token.rune;
         details.push({
+          input: token.raw,
           rune: token.rune,
           name: token.name,
           laut: token.laut,
@@ -125,11 +118,12 @@ function translateSindarinTehtar(text) {
         });
       }
     } else {
-      // Leerzeichen oder Satzzeichen: wartenden Vokal auf Träger abschließen
       if (pendingVowel) {
-        result += SHORT_CARRIER + pendingVowel.rune;
+        const carrierRune = SHORT_CARRIER + pendingVowel.rune;
+        result += carrierRune;
         details.push({
-          rune: SHORT_CARRIER + pendingVowel.rune,
+          input: pendingVowel.raw,
+          rune: carrierRune,
           name: `Träger + ${pendingVowel.name}`,
           laut: pendingVowel.laut,
           meaning: "Vokal am Wortende auf kurzem Träger (Telco).",
@@ -140,11 +134,12 @@ function translateSindarinTehtar(text) {
     }
   }
 
-  // Am Textende verbleibenden Vokal auf Träger setzen
   if (pendingVowel) {
-    result += SHORT_CARRIER + pendingVowel.rune;
+    const carrierRune = SHORT_CARRIER + pendingVowel.rune;
+    result += carrierRune;
     details.push({
-      rune: SHORT_CARRIER + pendingVowel.rune,
+      input: pendingVowel.raw,
+      rune: carrierRune,
       name: `Träger + ${pendingVowel.name}`,
       laut: pendingVowel.laut,
       meaning: "Vokal am Textende auf kurzem Träger (Telco).",

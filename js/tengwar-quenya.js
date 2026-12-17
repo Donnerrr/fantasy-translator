@@ -5,13 +5,10 @@
   Vokale (Tehtar) werden als kleine Diakritika ÜBER den VORHERIGEN Konsonanten gesetzt.
   Steht ein Vokal am Wortanfang oder direkt nach einem anderen Vokal, wird er
   auf den kurzen Vokalträger (Telco, U+E02E) gesetzt.
-
-  Die Zeichen liegen im Unicode-Privatbereich (CSUR) der Schrift Constructium.
 */
 
 const SHORT_CARRIER = "\uE02E"; // Telco
 
-// Tehtar (Vokalzeichen über dem Konsonanten) in Constructium CSUR
 const tehtarMap = {
   a: { rune: "\uE040", name: "Tehta a (3 Punkte)", laut: "a" },
   e: { rune: "\uE042", name: "Tehta e (Akut)", laut: "e" },
@@ -21,7 +18,6 @@ const tehtarMap = {
   y: { rune: "\uE04A", name: "Tehta y (2 Punkte)", laut: "y/ü" },
 };
 
-// Konsonanten (Tengwar) in Constructium CSUR
 const consonantMap = {
   t: { rune: "\uE000", name: "Tinco", laut: "t" },
   p: { rune: "\uE001", name: "Parma", laut: "p" },
@@ -53,12 +49,8 @@ const consonantMap = {
 
 const multiChars = ["sch", "ch", "ck", "qu", "th", "dh", "ng", "ph"];
 
-/**
- * Zerlegt Text in Tokens und setzt Vokale (Tehtar) im Quenya-Modus
- * über den VORHERIGEN Konsonanten.
- */
 function translateQuenyaTehtar(text) {
-  const input = text.toLowerCase();
+  const input = String(text ?? "").toLowerCase();
   const tokens = [];
   let i = 0;
 
@@ -91,10 +83,10 @@ function translateQuenyaTehtar(text) {
 
   for (const token of tokens) {
     if (token.type === "consonant") {
-      // Falls noch ein vorheriger Konsonant ohne Vokal offen ist, ausgeben
       if (lastConsonant) {
         result += lastConsonant.rune;
         details.push({
+          input: lastConsonant.raw,
           rune: lastConsonant.rune,
           name: lastConsonant.name,
           laut: lastConsonant.laut,
@@ -104,10 +96,10 @@ function translateQuenyaTehtar(text) {
       lastConsonant = token;
     } else if (token.type === "vowel") {
       if (lastConsonant) {
-        // Vokal wird AUF den vorherigen Konsonanten gesetzt
         const combined = lastConsonant.rune + token.rune;
         result += combined;
         details.push({
+          input: `${lastConsonant.raw} + ${token.raw}`,
           rune: combined,
           name: `${lastConsonant.name} + ${token.name}`,
           laut: lastConsonant.laut + token.laut,
@@ -115,10 +107,10 @@ function translateQuenyaTehtar(text) {
         });
         lastConsonant = null;
       } else {
-        // Kein vorheriger Konsonant vorhanden → auf kurzen Träger setzen
         const combined = SHORT_CARRIER + token.rune;
         result += combined;
         details.push({
+          input: token.raw,
           rune: combined,
           name: `Träger + ${token.name}`,
           laut: token.laut,
@@ -129,6 +121,7 @@ function translateQuenyaTehtar(text) {
       if (lastConsonant) {
         result += lastConsonant.rune;
         details.push({
+          input: lastConsonant.raw,
           rune: lastConsonant.rune,
           name: lastConsonant.name,
           laut: lastConsonant.laut,
@@ -143,6 +136,7 @@ function translateQuenyaTehtar(text) {
   if (lastConsonant) {
     result += lastConsonant.rune;
     details.push({
+      input: lastConsonant.raw,
       rune: lastConsonant.rune,
       name: lastConsonant.name,
       laut: lastConsonant.laut,
