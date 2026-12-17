@@ -60,13 +60,24 @@ function updateTranslation() {
     return;
   }
 
-  const { runeText, details } = translateLanguage(text, getConfig());
+  const cfg = getConfig();
+  const { runeText, details } = translateLanguage(text, cfg);
   outputText.textContent = runeText;
 
   const list = document.createElement("ul");
   for (const item of details) {
     const li = document.createElement("li");
-    li.textContent = `${item.char} → ${item.rune} (${item.name}, Laut: „${item.laut}“) – ${item.meaning}`;
+
+    const runeSpan = document.createElement("span");
+    runeSpan.className = "runeChar";
+    runeSpan.textContent = item.rune;
+    runeSpan.style.fontFamily = cfg.fontFamily;
+
+    li.append(
+      `${item.char} → `,
+      runeSpan,
+      ` (${item.name}, Laut: „${item.laut}“) – ${item.meaning}`
+    );
     list.appendChild(li);
   }
   runeDetails.replaceChildren(list);
