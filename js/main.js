@@ -174,7 +174,7 @@ openFontDialogLink?.addEventListener("click", (e) => {
 
 closeFontDialogBtn?.addEventListener("click", () => fontDialog?.close());
 
-// ---------- Schriften-Liste im Info-Dialog ----------
+
 // ---------- Schriften-Liste im Info-Dialog ----------
 const fontList = document.getElementById("fontList");
 
