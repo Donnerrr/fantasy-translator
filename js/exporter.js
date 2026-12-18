@@ -10,29 +10,31 @@ function loadImage(src) {
   });
 }
 
-//Bricht bei langem Text sauber um damit rahmen frei bleibt
-function wrapTextLines(ctx, text, maxWidth){
-    const paragraphs = text.split("\n");
-    const lines = [];
+// Bricht bei langem Text sauber um damit Rahmen frei bleibt
+function wrapTextLines(ctx, text, maxWidth) {
+  const paragraphs = text.split("\n");
+  const lines = [];
 
-    for(const paragraph of paragraphs){
-        const words = paragraph.split(" ");
-        let currentLine = "";
+  for (const paragraph of paragraphs) {
+    const words = paragraph.split(" ");
+    let currentLine = "";
 
-        for(const word of words){
-            const testLine = currentLine ? `${currentLine} ${word}` : word;
-            if (ctx.measureText(testLine).width <= maxWidth) {
-                currentLine = testLine;
-            } else {
-                if (currentLine) {
-                    lines.push(currentLine);
-                }
-                    currentLine = word;
-            }
+    for (const word of words) {
+      const testLine = currentLine ? `${currentLine} ${word}` : word;
+      if (ctx.measureText(testLine).width <= maxWidth) {
+        currentLine = testLine;
+      } else {
+        if (currentLine) {
+          lines.push(currentLine);
         }
-        if(currentLine){ lines.push(currentLine);}
+        currentLine = word;
+      }
     }
-    return lines;
+    if (currentLine) {
+      lines.push(currentLine);
+    }
+  }
+  return lines;
 }
 
 function triggerBlobDownload(blob, filename) {
@@ -67,176 +69,191 @@ export async function saveBlob(blob, filename) {
 }
 
 export async function exportTranslationAsPng({
-    text,
-    subText = "", //lateinischer Eingabetext, wird dezent unter den Runen gezeigt
-    seriesTitle = "Elder Futhark",
-    watermark = "fantasy-translator.pottanker.de",
-    runeFontFamily = '"BabelStoneRunic", sans-serif',
-    uiFontFamily = "system-ui, sans-serif",
-    headerFontFamily = '"Futhark", sans-serif',
-    backgroundSrc = "./img/stone-bg.webp",
-    mode = "original", //original | Tattoo
-    filename = "runen-export.png",
-    runeStyle = "engraved"
+  text,
+  subText = "", // lateinischer Eingabetext, wird dezent unter den Runen gezeigt
+  seriesTitle = "Elder Futhark",
+  watermark = "fantasy-translator.pottanker.de",
+  runeFontFamily = '"BabelStoneRunic", sans-serif',
+  uiFontFamily = "system-ui, sans-serif",
+  headerFontFamily = '"Futhark", sans-serif',
+  headerFontWeight = 600,
+  backgroundSrc = "./img/stone-bg.webp",
+  mode = "original", // original | Tattoo
+  filename = "runen-export.png",
+  runeStyle = "engraved",
 }) {
-    console.log("Stil:", runeStyle);
-    if(!text || !text.trim()) return;
+  console.log("Stil:", runeStyle);
+  if (!text || !text.trim()) return;
 
-    // Schriften gezielt laden: fonts.ready wartet nur auf Schriften, die auf der Seite
-    // schon benutzt werden. Die Schrift der gewählten Sprache muss evtl. erst geladen werden.
-    await Promise.all([
-        document.fonts.load(`400 40px ${runeFontFamily}`),
-        document.fonts.load(`600 40px ${headerFontFamily}`),
-    ]);
-    await document.fonts.ready;
+  // Schriften gezielt laden: fonts.ready wartet nur auf Schriften, die auf der Seite
+  // schon benutzt werden. Die Schrift der gewählten Sprache muss evtl. erst geladen werden.
+  await Promise.all([
+    document.fonts.load(`400 40px ${runeFontFamily}`),
+    document.fonts.load(`${headerFontWeight} 40px ${headerFontFamily}`),
+  ]);
+  await document.fonts.ready;
 
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
 
-    if(mode === "original"){
-        let bgImg = null;
-        try {
-            bgImg = await loadImage(backgroundSrc);
-        } catch (err)
-         {
-            console.warn(err.message);    
-        }
-
-        canvas.width = bgImg ? bgImg.naturalWidth : 1280;
-        canvas.height = bgImg ? bgImg.naturalHeight : 720;
-
-        if(bgImg){
-            ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
-        } else {
-            ctx.fillStyle = "#181b1f";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-        }
-
-        //1. Oben mittig Aktive Runenreihe in die Lücke zwischen den Ornamenten
-        let headerSize = Math.round(canvas.height * 0.032);
-        const maxHeaderWidth = canvas.width * 0.46;
-
-        ctx.save();
-        ctx.font = `600 ${headerSize}px ${headerFontFamily}`;
-        while(ctx.measureText(seriesTitle.toUpperCase()).width > maxHeaderWidth && headerSize > 14){
-            headerSize -= 2;
-            ctx.font = `600 ${headerSize}px ${headerFontFamily}`;
-
-        }
-        ctx.fillStyle = "#d8d2c5";
-        ctx.textAlign = "center";
-        ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
-        ctx.shadowBlur = 10;
-        ctx.shadowOffsetY = 2;
-        ctx.fillText(seriesTitle.toUpperCase(), canvas.width/2, canvas.height*0.075);
-        ctx.restore();
-
-        //2. Unten mittig: Domain-Wasserzeichen in die Lücke
-        const footerSize = Math.round(canvas.height * 0.028);
-        ctx.save();
-        ctx.font = `400 ${footerSize}px ${uiFontFamily}`;
-        ctx.fillStyle = "rgba(216, 210, 197, 0.78)";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(watermark, canvas.width/2, canvas.height*0.938);
-        ctx.restore();
-
-        //3. Mitte: eingravierte Runen + dezent der lateinische Text darunter
-        const maxTextWidth = canvas.width * 0.76;
-        const maxRunesHeight = canvas.height * 0.52; //so viel Höhe dürfen die Runen höchstens belegen
-
-        //Automatische Größe: von groß nach klein probieren, bis alles in den Rahmen passt.
-        //Kurze Wörter bleiben dadurch groß, lange Texte schrumpfen automatisch.
-        let runeFontSize = Math.round(canvas.height * 0.26);
-        let lines = [];
-        while (true) {
-            ctx.font = `400 ${runeFontSize}px ${runeFontFamily}`;
-            lines = wrapTextLines(ctx, text.trim(), maxTextWidth);
-            const widest = Math.max(...lines.map((l) => ctx.measureText(l).width));
-
-            const fits =
-                lines.length <= 3 &&                                   //höchstens 3 Zeilen
-                widest <= maxTextWidth &&                              //auch ein sehr langes Einzelwort passt in die Breite
-                lines.length * runeFontSize * 1.25 <= maxRunesHeight;  //und in die Höhe
-
-            if (fits || runeFontSize <= 32) break;
-            runeFontSize -= 4;
-        }
-
-        const lineHeight = runeFontSize * 1.25;
-
-        //Lateinischer Text: Zeilenumbrüche glätten, höchstens 2 Zeilen
-        const cleanSub = subText.replace(/\s+/g, " ").trim();
-        const subFontSize = Math.min(Math.round(canvas.height * 0.045), Math.max(Math.round(canvas.height * 0.03), Math.round(runeFontSize * 0.2)));
-        ctx.font = `400 ${subFontSize}px ${uiFontFamily}`;
-        let subLines = cleanSub ? wrapTextLines(ctx, cleanSub, maxTextWidth) : [];
-        if (subLines.length > 2) {
-            subLines = subLines.slice(0, 2);
-            subLines[1] += "…";
-        }
-        const subLineHeight = subFontSize * 1.35;
-        const gap = subLines.length ? runeFontSize * 0.22 : 0;
-
-        //Runen + Text als EIN Block mittig auf dem Bild platzieren
-        const runesHeight = lines.length * lineHeight;
-        const blockHeight = runesHeight + gap + subLines.length * subLineHeight;
-        const blockTop = canvas.height / 2 - blockHeight / 2;
-
-        const drawRunes = runeStyles[runeStyle] ?? runeStyles.engraved;
-        drawRunes(ctx, lines, {
-            x: canvas.width / 2,
-            startY: blockTop + lineHeight / 2,
-            lineHeight,
-            fontSize: runeFontSize,
-            font: `400 ${runeFontSize}px ${runeFontFamily}`,
-        });
-
-        if (subLines.length) {
-            ctx.save();
-            ctx.font = `400 ${subFontSize}px ${uiFontFamily}`;
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillStyle = "rgba(216, 210, 197, 0.55)";
-            ctx.shadowColor = "rgba(0, 0, 0, 0.6)";
-            ctx.shadowOffsetY = 1;
-            ctx.shadowBlur = 2;
-
-            let y = blockTop + runesHeight + gap + subLineHeight / 2;
-            for (const line of subLines) {
-                ctx.fillText(line, canvas.width / 2, y);
-                y += subLineHeight;
-            }
-            ctx.restore();
-        }
-    } else{
-        //Tattoo Vorlage: Transparenter Hintergrund und schwarze Runen
-        canvas.width = 1400;
-        canvas.height = 600;
-
-        const maxTextWidth = canvas.width * 0.86;
-        let runeFontSize = 140;
-        ctx.font = `400 ${runeFontSize}px ${runeFontFamily}`;
-
-        let lines = wrapTextLines(ctx, text.trim(), maxTextWidth);
-        while (lines.length > 3 && runeFontSize > 36) {
-            runeFontSize -=8;
-            ctx.font = `400 ${runeFontSize}px ${runeFontFamily}`;
-            lines = wrapTextLines(ctx, text.trim(), maxTextWidth);
-        }
-
-        const lineHeight = runeFontSize * 1.25;
-        const totalHeight = lines.length * lineHeight;
-        let startY = canvas.height / 2 - totalHeight / 2 + lineHeight / 2;
-
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = "#000000";
-
-        for(const line of lines){
-            ctx.fillText(line, canvas.width / 2, startY);
-            startY += lineHeight;
-        }
+  if (mode === "original") {
+    let bgImg = null;
+    try {
+      bgImg = await loadImage(backgroundSrc);
+    } catch (err) {
+      console.warn(err.message);
     }
 
-        return { blob: await canvasToBlob(canvas), filename };
+    canvas.width = bgImg ? bgImg.naturalWidth : 1280;
+    canvas.height = bgImg ? bgImg.naturalHeight : 720;
+
+    if (bgImg) {
+      ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+    } else {
+      ctx.fillStyle = "#181b1f";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // 1. Oben mittig Aktive Runenreihe in die Lücke zwischen den Ornamenten
+    let headerSize = Math.round(canvas.height * 0.032);
+    const maxHeaderWidth = canvas.width * 0.46;
+
+    ctx.save();
+    ctx.font = `${headerFontWeight} ${headerSize}px ${headerFontFamily}`;
+    while (
+      ctx.measureText(seriesTitle.toUpperCase()).width > maxHeaderWidth &&
+      headerSize > 14
+    ) {
+      headerSize -= 2;
+      ctx.font = `${headerFontWeight} ${headerSize}px ${headerFontFamily}`;
+    }
+    ctx.textAlign = "center";
+
+    // Feine dunkle Kontur + Schatten für besseren Kontrast auf unruhigem Holz
+    ctx.lineWidth = Math.max(2, Math.round(headerSize * 0.14));
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.85)";
+    ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 2;
+    ctx.strokeText(seriesTitle.toUpperCase(), canvas.width / 2, canvas.height * 0.075);
+
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.fillStyle = "#efe6d5";
+    ctx.fillText(seriesTitle.toUpperCase(), canvas.width / 2, canvas.height * 0.075);
+    ctx.restore();
+
+    // 2. Unten mittig: Domain-Wasserzeichen in die Lücke
+    const footerSize = Math.round(canvas.height * 0.028);
+    ctx.save();
+    ctx.font = `400 ${footerSize}px ${uiFontFamily}`;
+    ctx.fillStyle = "rgba(216, 210, 197, 0.78)";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(watermark, canvas.width / 2, canvas.height * 0.938);
+    ctx.restore();
+
+    // 3. Mitte: eingravierte Runen + dezent der lateinische Text darunter
+    const maxTextWidth = canvas.width * 0.76;
+    const maxRunesHeight = canvas.height * 0.52; // so viel Höhe dürfen die Runen höchstens belegen
+
+    // Automatische Größe: von groß nach klein probieren, bis alles in den Rahmen passt.
+    // Kurze Wörter bleiben dadurch groß, lange Texte schrumpfen automatisch.
+    let runeFontSize = Math.round(canvas.height * 0.26);
+    let lines = [];
+    while (true) {
+      ctx.font = `400 ${runeFontSize}px ${runeFontFamily}`;
+      lines = wrapTextLines(ctx, text.trim(), maxTextWidth);
+      const widest = Math.max(...lines.map((l) => ctx.measureText(l).width));
+
+      const fits =
+        lines.length <= 3 &&
+        widest <= maxTextWidth &&
+        lines.length * runeFontSize * 1.25 <= maxRunesHeight;
+
+      if (fits || runeFontSize <= 32) break;
+      runeFontSize -= 4;
+    }
+
+    const lineHeight = runeFontSize * 1.25;
+
+    // Lateinischer Text: Zeilenumbrüche glätten, höchstens 2 Zeilen
+    const cleanSub = subText.replace(/\s+/g, " ").trim();
+    const subFontSize = Math.min(
+      Math.round(canvas.height * 0.045),
+      Math.max(Math.round(canvas.height * 0.03), Math.round(runeFontSize * 0.2))
+    );
+    ctx.font = `400 ${subFontSize}px ${uiFontFamily}`;
+    let subLines = cleanSub ? wrapTextLines(ctx, cleanSub, maxTextWidth) : [];
+    if (subLines.length > 2) {
+      subLines = subLines.slice(0, 2);
+      subLines[1] += "…";
+    }
+    const subLineHeight = subFontSize * 1.35;
+    const gap = subLines.length ? runeFontSize * 0.22 : 0;
+
+    // Runen + Text als EIN Block mittig auf dem Bild platzieren
+    const runesHeight = lines.length * lineHeight;
+    const blockHeight = runesHeight + gap + subLines.length * subLineHeight;
+    const blockTop = canvas.height / 2 - blockHeight / 2;
+
+    const drawRunes = runeStyles[runeStyle] ?? runeStyles.engraved;
+    drawRunes(ctx, lines, {
+      x: canvas.width / 2,
+      startY: blockTop + lineHeight / 2,
+      lineHeight,
+      fontSize: runeFontSize,
+      font: `400 ${runeFontSize}px ${runeFontFamily}`,
+    });
+
+    if (subLines.length) {
+      ctx.save();
+      ctx.font = `400 ${subFontSize}px ${uiFontFamily}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(216, 210, 197, 0.55)";
+      ctx.shadowColor = "rgba(0, 0, 0, 0.6)";
+      ctx.shadowOffsetY = 1;
+      ctx.shadowBlur = 2;
+
+      let y = blockTop + runesHeight + gap + subLineHeight / 2;
+      for (const line of subLines) {
+        ctx.fillText(line, canvas.width / 2, y);
+        y += subLineHeight;
+      }
+      ctx.restore();
+    }
+  } else {
+    // Tattoo Vorlage: Transparenter Hintergrund und schwarze Runen
+    canvas.width = 1400;
+    canvas.height = 600;
+
+    const maxTextWidth = canvas.width * 0.86;
+    let runeFontSize = 140;
+    ctx.font = `400 ${runeFontSize}px ${runeFontFamily}`;
+
+    let lines = wrapTextLines(ctx, text.trim(), maxTextWidth);
+    while (lines.length > 3 && runeFontSize > 36) {
+      runeFontSize -= 8;
+      ctx.font = `400 ${runeFontSize}px ${runeFontFamily}`;
+      lines = wrapTextLines(ctx, text.trim(), maxTextWidth);
+    }
+
+    const lineHeight = runeFontSize * 1.25;
+    const totalHeight = lines.length * lineHeight;
+    let startY = canvas.height / 2 - totalHeight / 2 + lineHeight / 2;
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#000000";
+
+    for (const line of lines) {
+      ctx.fillText(line, canvas.width / 2, startY);
+      startY += lineHeight;
+    }
+  }
+
+  return { blob: await canvasToBlob(canvas), filename };
 }
