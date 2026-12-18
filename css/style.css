@@ -97,6 +97,8 @@ body[data-theme="aurebesh"] {
   --bg-overlay-bottom: rgba(10, 15, 20, 0.9);
   --bg-image: url("../img/aurebesh-bg.webp");
   --bg-mobile-image: url("../img/aurebesh-mobile-bg.webp");
+  --font-output: "Aurebesh", sans-serif;
+  --font-heading: "Audiowide", system-ui, sans-serif;
 }
 
 * {
@@ -580,6 +582,8 @@ body[data-theme="ogham"] {
   --bg-overlay-bottom: rgba(11, 16, 12, 0.9);
   --bg-image: url("../img/ogham-bg.webp");
   --bg-mobile-image: url("../img/ogham-mobile-bg.webp");
+  --font-output: "NotoSansOgham", sans-serif;
+  --font-heading: "Uncial", system-ui, sans-serif;
 }
 
 /* Thebanisch: Pergament bei Nacht */
@@ -597,6 +601,8 @@ body[data-theme="theban"] {
   --bg-overlay-bottom: rgba(14, 11, 19, 0.9);
   --bg-image: url("../img/theban-bg.webp");
   --bg-mobile-image: url("../img/theban-mobile-bg.webp");
+  --font-output: "Theban", sans-serif;
+  --font-heading: "CinzelDecorative", system-ui, sans-serif;
 }
 
 /* Daedrisch: Oblivion */
@@ -614,4 +620,6 @@ body[data-theme="daedric"] {
   --bg-overlay-bottom: rgba(12, 5, 5, 0.92);
   --bg-image: url("../img/daedra-bg.webp");
   --bg-mobile-image: url("../img/daedra-mobile-bg.webp");
+  --font-output: "Daedra", sans-serif;
+  --font-heading: "MetalMania", system-ui, sans-serif;
 }
