@@ -175,38 +175,35 @@ openFontDialogLink?.addEventListener("click", (e) => {
 closeFontDialogBtn?.addEventListener("click", () => fontDialog?.close());
 
 // ---------- Schriften-Liste im Info-Dialog ----------
-// Baut die Liste automatisch aus den Sprachdateien:
-// Jede Variante nutzt eine Schrift (fontFamily), gleiche Schriften werden zusammengefasst.
+// ---------- Schriften-Liste im Info-Dialog ----------
 const fontList = document.getElementById("fontList");
+
+const FONT_LEGEND = [
+	{ name: "BabelStone Runic", usage: "Runenreihen (Älteres/Jüngeres Futhark, Futhorc) & Export" },
+	{ name: "BabelStone Moon Runes", usage: "Mittelerde – Mondrunen (Theme-Ausgabe)" },
+	{ name: "Viking (Futhark)", usage: "Überschriften & Titel (Runenreihen)" },
+	{ name: "Cinzel Decorative", usage: "Überschriften & Mittelerde-Themes (Tolkien, Elbisch, Mordor, Thebanisch)" },
+	{ name: "Constructium", usage: "Mittelerde – Schwarze Sprache / Mordor-Theme" },
+	{ name: "Noto Sans Ogham", usage: "Ogham-Ausgabe & Export" },
+	{ name: "Uncial Antiqua", usage: "Überschriften & Titel (Ogham)" },
+	{ name: "Witch of the Besht / Theban", usage: "Thebanisch-Ausgabe & Export" },
+	{ name: "Daedra", usage: "Daedrisch-Ausgabe & Export" },
+	{ name: "Metal Mania", usage: "Überschriften & Titel (Daedrisch)" },
+	{ name: "Aurebesh", usage: "Aurebesh-Ausgabe & Export" },
+	{ name: "Audiowide", usage: "Überschriften & Titel (Aurebesh)" },
+];
 
 function buildFontList() {
 	if (!fontList) return;
 
-	const byFont = new Map(); // Schriftname -> Liste der Titel
-
-	for (const lang of languages) {
-		for (const v of lang.variants) {
-			const family = { ...lang.defaults, ...v }.fontFamily;
-			if (!family) continue;
-
-			// Erster Schriftname aus z. B. '"Constructium", sans-serif'
-			const raw = family.split(",")[0].replace(/["']/g, "").trim();
-			// "BabelStoneRunic" -> "Babel Stone Runic"
-			const name = raw.replace(/([a-z])([A-Z])/g, "$1 $2");
-
-			if (!byFont.has(name)) byFont.set(name, []);
-			byFont.get(name).push(v.title);
-		}
-	}
-
-	const items = [];
-	for (const [name, titles] of byFont) {
+	const items = FONT_LEGEND.map(({ name, usage }) => {
 		const li = document.createElement("li");
 		const strong = document.createElement("strong");
-		strong.textContent = titles.join(", ");
-		li.append(strong, ` – ${name}`);
-		items.push(li);
-	}
+		strong.textContent = name;
+		li.append(strong, ` – ${usage}`);
+		return li;
+	});
+
 	fontList.replaceChildren(...items);
 }
 
