@@ -540,14 +540,6 @@ main a:focus-visible {
   font-display: swap;
 }
 
-/* ===== Neue Themes (ohne Hintergrundbild, bei Bedarf --bg-image ergänzen) ===== */
-body[data-theme="aurebesh"],
-body[data-theme="ogham"],
-body[data-theme="theban"],
-body[data-theme="daedric"] {
-  --bg-image: none;
-  --bg-mobile-image: none;
-}
 
 /* Ogham: Moos und Stein */
 body[data-theme="ogham"] {
