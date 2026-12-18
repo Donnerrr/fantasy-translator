@@ -482,3 +482,24 @@ textarea::placeholder {
 }
 
 .font-link-wrap { text-align: center; }
+
+/* Links: Akzentfarbe des jeweiligen Themes statt Standard-Blau/Violett */
+main a,
+main a:visited {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+main a:hover,
+main a:focus-visible {
+  color: var(--text-main);
+}
+
+/* Schriftenliste im Dialog */
+.font-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+.font-list li + li {
+  margin-top: 0.5rem;
+}
