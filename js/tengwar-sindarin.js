@@ -162,4 +162,6 @@ export const tengwarSindarin = {
   exportBackground: "./img/wood-bg.webp",
   headerFontWeight: 800,
   headerFontScale: 0.04,
+  copyWarning: true,
+
 };

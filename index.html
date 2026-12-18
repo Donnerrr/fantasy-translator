@@ -1,105 +1,172 @@
-<!doctype html>
+<!DOCTYPE html>
 
-<html lang="de">
+<html lang="de">
+	<head>
+		<meta charset="UTF-8" />
 
-  <head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta charset="UTF-8" />
+		<link rel="preload" as="image" href="./img/middleearth-bg.webp" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   
-    <link rel="preload" as="image" href="./img/middleearth-bg.webp" />
-    
-    <link rel="preload" as="image" href="./img/river-mobile-bg.webp" />
-    
-    <link rel="preload" href="./fonts/Constructium-subset.woff2" as="font" type="font/woff2">
+		<link rel="preload" as="image" href="./img/river-mobile-bg.webp" />
 
-    <link rel="stylesheet" href="./css/style.css" />
+		<link
+			rel="preload"
+			href="./fonts/Constructium-subset.woff2"
+			as="font"
+			type="font/woff2"
+		/>
 
-    <title>Pottanker - Fantasy Übersetzer</title>
+		<link rel="stylesheet" href="./css/style.css" />
 
-  </head>
+		<title>Pottanker - Fantasy Übersetzer</title>
+	</head>
 
-  <body data-theme="futhark">
+	<body data-theme="futhark">
+		<main>
+			<h1 class="visually-hidden">Fantasy Übersetzer</h1>
 
-    <main>
+			<!-- Karussell 1: Sprache (dient gleichzeitig als Überschrift) -->
 
-      <h1 class="visually-hidden">Fantasy Übersetzer</h1>
+			<div
+				class="carousel carousel--language"
+				id="languageCarousel"
+				aria-label="Sprache auswählen"
+			>
+				<button
+					type="button"
+					class="carousel-arrow"
+					id="prevLangBtn"
+					aria-label="Vorherige Sprache"
+				>
+					<
+				</button>
 
-
+				<div class="carousel-track" id="languageTrack"></div>
 
-      <!-- Karussell 1: Sprache (dient gleichzeitig als Überschrift) -->
+				<button
+					type="button"
+					class="carousel-arrow"
+					id="nextLangBtn"
+					aria-label="Nächste Sprache"
+				>
+					>
+				</button>
+			</div>
 
-      <div class="carousel carousel--language" id="languageCarousel" aria-label="Sprache auswählen">
+			<!-- Karussell 2: Variante der gewählten Sprache (wird bei nur einer Variante ausgeblendet) -->
 
-        <button type="button" class="carousel-arrow" id="prevLangBtn" aria-label="Vorherige Sprache">&lt;</button>
+			<div
+				class="carousel"
+				id="variantCarousel"
+				aria-label="Variante auswählen"
+			>
+				<button
+					type="button"
+					class="carousel-arrow"
+					id="prevVariantBtn"
+					aria-label="Vorherige Variante"
+				>
+					<
+				</button>
 
-        <div class="carousel-track" id="languageTrack"></div>
+				<div class="carousel-track" id="variantTrack"></div>
 
-        <button type="button" class="carousel-arrow" id="nextLangBtn" aria-label="Nächste Sprache">&gt;</button>
+				<button
+					type="button"
+					class="carousel-arrow"
+					id="nextVariantBtn"
+					aria-label="Nächste Variante"
+				>
+					>
+				</button>
+			</div>
 
-      </div>
+			<textarea
+				id="inputText"
+				rows="1"
+				placeholder="Hier Text eingeben..."
+			></textarea>
 
-
+			<pre id="outputText"></pre>
 
-      <!-- Karussell 2: Variante der gewählten Sprache (wird bei nur einer Variante ausgeblendet) -->
+			<div class="export-actions">
+				<button type="button" id="exportOriginalBtn" class="export-btn">
+					Bild speichern
+				</button>
 
-      <div class="carousel" id="variantCarousel" aria-label="Variante auswählen">
+				<button
+					type="button"
+					id="exportTattooBtn"
+					class="export-btn export-btn--secondary"
+				>
+					Tattoo-Vorlage
+				</button>
+			</div>
 
-        <button type="button" class="carousel-arrow" id="prevVariantBtn" aria-label="Vorherige Variante">&lt;</button>
+			<dialog id="previewDialog" class="preview-dialog">
+				<img id="previewImg" alt="Vorschau" />
 
-        <div class="carousel-track" id="variantTrack"></div>
+				<div class="preview-actions">
+					<button
+						type="button"
+						id="previewSaveBtn"
+						class="export-btn"
+					>
+						Speichern
+					</button>
 
-        <button type="button" class="carousel-arrow" id="nextVariantBtn" aria-label="Nächste Variante">&gt;</button>
+					<button
+						type="button"
+						id="previewCloseBtn"
+						class="export-btn export-btn--secondary"
+					>
+						Schließen
+					</button>
+				</div>
+			</dialog>
 
-      </div>
+			<div id="runeDetails"></div>
 
-
+			<p id="copyWarning" class="copy-warning" hidden>
+				Hinweis: Diese Schrift nutzt den privaten Unicode-Bereich (PUA)
+				bzw. Mondrunen-Fonts – ohne passende Schriftart sieht kopierter
+				Text anders aus (bei Mondrunen wie normales Futhorc). Nutze am
+				besten den PNG-Export.
+			</p>
 
-      <textarea
+			<p id="languageDescription"></p>
 
-        id="inputText"
+			<p class="font-link-wrap">
+				<a href="#fontDialog" id="openFontDialogLink">Schriften-Info</a>
+			</p>
 
-        rows="1"
+			<dialog id="fontDialog" class="preview-dialog">
+				<h2>Schriften & Darstellung</h2>
 
-        placeholder="Hier Text eingeben..."
+				<p>
+					Für Tengwar, Cirth und Mondrunen werden die entsprechenden
+					Webfonts benötigt.
+				</p>
 
-      ></textarea>
+				<p>
+					<a href="./fonts/" target="_blank" rel="noopener"
+						>Schriften-Verzeichnis öffnen</a
+					>
+				</p>
 
-      <pre id="outputText"></pre>
+				<div class="preview-actions">
+					<button
+						type="button"
+						id="closeFontDialogBtn"
+						class="export-btn export-btn--secondary"
+					>
+						Schließen
+					</button>
+				</div>
+			</dialog>
+		</main>
 
-      <div class="export-actions">
-
-        <button type="button" id="exportOriginalBtn" class="export-btn">Bild speichern</button>
-
-        <button type="button" id="exportTattooBtn" class="export-btn export-btn--secondary">Tattoo-Vorlage</button>
-
-      </div>
-<dialog id="previewDialog" class="preview-dialog">
-
-  <img id="previewImg" alt="Vorschau" />
-
-  <div class="preview-actions">
-
-    <button type="button" id="previewSaveBtn" class="export-btn">Speichern</button>
-
-    <button type="button" id="previewCloseBtn" class="export-btn export-btn--secondary">Schließen</button>
-
-  </div>
-
-</dialog>
-
-      <div id="runeDetails"></div>
-
-      <p id="languageDescription"></p>
-
-    </main>
-
-
-
-    <script type="module" src="./js/main.js"></script>
-
-  </body>
-
-</html>
-
+		<script type="module" src="./js/main.js"></script>
+	</body>
+</html>

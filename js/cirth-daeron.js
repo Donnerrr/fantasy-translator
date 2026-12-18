@@ -165,4 +165,6 @@ export const cirthDaeron = {
     "Angerthas Daeron ist die ältere, elben-typische Anordnung der Cirth aus Mittelerde (erfunden von Daeron in Doriath). Sie unterscheidet sich in einigen Zeichen deutlich vom Zwergen-Modus (z. B. bei n, r, s, h und ng). Fehlende Zeichen werden nach Laut ersetzt oder kombiniert: c und ck wie k, ph wie f, q und qu als kw, x als ks, ps als p+s, ts/tz als t+s und ä als a+e.",
   fontFamily: '"Constructium", sans-serif',
   exportStyle: "engraved",
+  copyWarning: true,
+
 };

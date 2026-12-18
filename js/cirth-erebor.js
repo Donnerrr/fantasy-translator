@@ -165,4 +165,6 @@ export const cirth = {
     "Die Cirth sind eckige Runen aus Tolkiens Mittelerde, gemacht zum Einritzen in Stein und Metall. Der Erebor-Modus (Angerthas Erebor) wurde von den Zwergen für die Sprachen der Menschen benutzt. Gibt es ein eigenes Zeichen für einen Buchstaben oder eine Buchstabenfolge (wie z, x, ps oder ts), wird dieses direkt verwendet; nur fehlende Zeichen werden nach Laut ersetzt: c und ck wie k, ph wie f, q und qu als kw, tz als ts und ä als a und e.",
   fontFamily: '"Constructium", sans-serif',
   exportStyle: "engraved",
+  copyWarning: true,
+
 };

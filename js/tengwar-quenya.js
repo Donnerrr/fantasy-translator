@@ -160,4 +160,6 @@ export const tengwarQuenya = {
   exportBackground: "./img/wood-bg.webp",
   headerFontWeight: 800,
   headerFontScale: 0.04,
+  copyWarning: true,
+
 };

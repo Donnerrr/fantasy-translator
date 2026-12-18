@@ -179,4 +179,6 @@ export const tengwarBeleriand = {
   fontFamily: '"Constructium", sans-serif',
   theme: "elvish",
   exportStyle: "elvishGlow",
+  copyWarning: true,
+
 };
