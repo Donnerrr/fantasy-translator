@@ -7,7 +7,7 @@ export const mondrunen = {
     headerFontFamily: '"Futhark", sans-serif',
     exportStyle: "glow",
     description: "Mondrunen wurden von Tolkiens 'Der Hobbit' erfunden und basieren auf den angelsächsischen Runen (Futhorc). Für fehlende Runen wurden die angelsächsischen Pendants eingepflegt.",
-    theme: "tolkien"
+    theme: "tolkien",
     copyWarning: true,
 
 
