@@ -186,7 +186,7 @@ const FONT_LEGEND = [
 	{ name: "Constructium", usage: "Mittelerde – Schwarze Sprache / Mordor-Theme" },
 	{ name: "Noto Sans Ogham", usage: "Ogham-Ausgabe & Export" },
 	{ name: "Uncial Antiqua", usage: "Überschriften & Titel (Ogham)" },
-	{ name: "Witch of the Besht / Theban", usage: "Thebanisch-Ausgabe & Export" },
+	{ name: "Witch of Thebes", usage: "Thebanisch-Ausgabe & Export" },
 	{ name: "Daedra", usage: "Daedrisch-Ausgabe & Export" },
 	{ name: "Metal Mania", usage: "Überschriften & Titel (Daedrisch)" },
 	{ name: "Aurebesh", usage: "Aurebesh-Ausgabe & Export" },
