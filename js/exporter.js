@@ -77,6 +77,7 @@ export async function exportTranslationAsPng({
   uiFontFamily = "system-ui, sans-serif",
   headerFontFamily = '"Futhark", sans-serif',
   headerFontWeight = 600,
+  headerFontScale = 0.032,
   backgroundSrc = "./img/stone-bg.webp",
   mode = "original", // original | Tattoo
   filename = "runen-export.png",
@@ -115,7 +116,7 @@ export async function exportTranslationAsPng({
     }
 
     // 1. Oben mittig Aktive Runenreihe in die Lücke zwischen den Ornamenten
-    let headerSize = Math.round(canvas.height * 0.032);
+    let headerSize = Math.round(canvas.height * headerFontScale);
     const maxHeaderWidth = canvas.width * 0.46;
 
     ctx.save();
