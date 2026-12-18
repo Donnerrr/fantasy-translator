@@ -127,6 +127,8 @@ async function exportAs(mode, suffix) {
     mode,
     runeFontFamily: cfg.fontFamily,
     headerFontFamily: cfg.headerFontFamily,
+    headerFontWeight: cfg.headerFontWeight,
+    headerFontScale: cfg.headerFontScale,
     runeStyle: cfg.exportStyle,
     backgroundSrc: cfg.exportBackground,
     filename: `${cfg.title.toLowerCase().replace(/\s+/g, "-")}-${suffix}.png`,
