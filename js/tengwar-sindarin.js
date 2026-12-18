@@ -160,5 +160,6 @@ export const tengwarSindarin = {
   theme: "elvish",
   exportStyle: "elvishGlow",
   exportBackground: "./img/wood-bg.webp",
-  headerFontWeight: 1200,
+  headerFontWeight: 800,
+  headerFontScale: 0.04,
 };
