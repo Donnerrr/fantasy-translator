@@ -65,7 +65,7 @@ export const languages = [
     defaults: {
       theme: "ogham",
       fontFamily: '"NotoSansOgham", sans-serif',
-      headerFontFamily: '"CinzelDecorative", serif',
+      headerFontFamily: '"Uncial", serif',
       exportStyle: "engraved",
       exportBackground: "./img/stone-bg.webp",
     },
@@ -91,7 +91,7 @@ export const languages = [
     defaults: {
       theme: "daedric",
       fontFamily: '"Daedra", sans-serif',
-      headerFontFamily: '"CinzelDecorative", serif',
+      headerFontFamily: '"MetalMania", serif',
       exportStyle: "daedricGlow",
       exportBackground: "./img/stone-bg.webp",
     },
@@ -104,7 +104,7 @@ export const languages = [
     defaults: {
       theme: "aurebesh",
       fontFamily: '"Aurebesh", sans-serif',
-      headerFontFamily: '"CinzelDecorative", sans-serif',
+      headerFontFamily: '"Audiowide", sans-serif',
       exportStyle: "glow",
       exportBackground: "./img/stone-bg.webp",
     },

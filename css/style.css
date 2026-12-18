@@ -540,6 +540,30 @@ main a:focus-visible {
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Audiowide";
+  src: url("../fonts/Audiowide-Regular.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MetalMania";
+  src: url("../fonts/MetalMania-Regular.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Uncial";
+  src: url("../fonts/UncialAntiqua-Regular.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 
 /* Ogham: Moos und Stein */
 body[data-theme="ogham"] {
