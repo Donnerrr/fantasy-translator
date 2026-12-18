@@ -1,0 +1,9 @@
+Aurebesh AF (Legends) von AurekFonts
+Quelle: https://AurekFonts.github.io (laut Metadaten der Schrift), heruntergeladen von dafont.com
+Hier als Aurebesh.woff2 eingebunden (nur Dateiformat umgewandelt).
+
+Lizenzangabe in der Schriftdatei:
+"CC-0 public domain, created by AurekFonts"
+
+CC0 1.0 Universal (Public Domain Dedication):
+https://creativecommons.org/publicdomain/zero/1.0/

@@ -8,6 +8,10 @@ import { tengwarBeleriand } from "./tengwarBeleriand.js";
 import { tengwarQuenya } from "./tengwar-quenya.js";
 import { tengwarSindarin } from "./tengwar-sindarin.js";
 import { tengwarBlackSpeech } from "./tengwar-black-speech.js";
+import { ogham } from "./ogham.js";
+import { thebanisch } from "./thebanisch.js";
+import { daedrisch } from "./daedrisch.js";
+import { aurebesh } from "./aurebesh.js";
 
 
 /*
@@ -55,8 +59,45 @@ export const languages = [
     variants: [mondrunen, cirth, cirthDaeron, tengwarBeleriand, tengwarQuenya, tengwarSindarin, tengwarBlackSpeech],
   },
 
-  /*
-  // Vorlage für später: Aurebesh (erst einkommentieren, wenn Font + Bild existieren)
+  {
+    id: "ogham",
+    title: "Ogham",
+    defaults: {
+      theme: "ogham",
+      fontFamily: '"NotoSansOgham", sans-serif',
+      headerFontFamily: '"CinzelDecorative", serif',
+      exportStyle: "engraved",
+      exportBackground: "./img/stone-bg.webp",
+    },
+    variants: [ogham],
+  },
+
+  {
+    id: "theban",
+    title: "Thebanisch",
+    defaults: {
+      theme: "theban",
+      fontFamily: '"Theban", sans-serif',
+      headerFontFamily: '"CinzelDecorative", serif',
+      exportStyle: "thebanGlow",
+      exportBackground: "./img/stone-bg.webp",
+    },
+    variants: [thebanisch],
+  },
+
+  {
+    id: "daedric",
+    title: "Daedrisch",
+    defaults: {
+      theme: "daedric",
+      fontFamily: '"Daedra", sans-serif',
+      headerFontFamily: '"CinzelDecorative", serif',
+      exportStyle: "daedricGlow",
+      exportBackground: "./img/stone-bg.webp",
+    },
+    variants: [daedrisch],
+  },
+
   {
     id: "aurebesh",
     title: "Aurebesh",
@@ -64,16 +105,10 @@ export const languages = [
       theme: "aurebesh",
       fontFamily: '"Aurebesh", sans-serif',
       headerFontFamily: '"Aurebesh", sans-serif',
-      exportBackground: "./img/aurebesh-bg.jpeg",
+      exportStyle: "glow",
+      exportBackground: "./img/stone-bg.webp",
     },
     // Nur eine Variante -> das untere Karussell wird automatisch ausgeblendet
-    variants: [
-      {
-        title: "Aurebesh",
-        map: null, // keine Zuordnung nötig, die Schrift macht die Arbeit
-        description: "Aurebesh ist die Schrift aus Star Wars ...",
-      },
-    ],
+    variants: [aurebesh],
   },
-  */
 ];

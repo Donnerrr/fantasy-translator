@@ -105,7 +105,7 @@ const languageCarousel = createCarousel({
 		language = selectedLanguage;
 
 		// Untere Reihe nur zeigen, wenn es wirklich etwas zu wählen gibt.
-		variantCarouselEl.hidden = language.variants.length < 1;
+		variantCarouselEl.hidden = language.variants.length <= 1;
 
 		// Varianten der neuen Sprache ins untere Karussell laden.
 		// Das löst dessen onSelect aus, und das ruft applyConfig() auf.
@@ -174,7 +174,44 @@ openFontDialogLink?.addEventListener("click", (e) => {
 
 closeFontDialogBtn?.addEventListener("click", () => fontDialog?.close());
 
+// ---------- Schriften-Liste im Info-Dialog ----------
+// Baut die Liste automatisch aus den Sprachdateien:
+// Jede Variante nutzt eine Schrift (fontFamily), gleiche Schriften werden zusammengefasst.
+const fontList = document.getElementById("fontList");
+
+function buildFontList() {
+	if (!fontList) return;
+
+	const byFont = new Map(); // Schriftname -> Liste der Titel
+
+	for (const lang of languages) {
+		for (const v of lang.variants) {
+			const family = { ...lang.defaults, ...v }.fontFamily;
+			if (!family) continue;
+
+			// Erster Schriftname aus z. B. '"Constructium", sans-serif'
+			const raw = family.split(",")[0].replace(/["']/g, "").trim();
+			// "BabelStoneRunic" -> "Babel Stone Runic"
+			const name = raw.replace(/([a-z])([A-Z])/g, "$1 $2");
+
+			if (!byFont.has(name)) byFont.set(name, []);
+			byFont.get(name).push(v.title);
+		}
+	}
+
+	const items = [];
+	for (const [name, titles] of byFont) {
+		const li = document.createElement("li");
+		const strong = document.createElement("strong");
+		strong.textContent = titles.join(", ");
+		li.append(strong, ` – ${name}`);
+		items.push(li);
+	}
+	fontList.replaceChildren(...items);
+}
+
 // ---------- Start ----------
+buildFontList();
 languageCarousel.setItems(languages);
 
 // Hintergrundbilder aller Themes vorladen, damit der Wechsel sofort klappt

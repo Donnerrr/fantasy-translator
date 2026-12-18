@@ -235,9 +235,47 @@ export function drawMordorGlowLines(ctx, lines, options) {
   });
 }
 
+export function drawThebanGlowLines(ctx, lines, options) {
+  return drawGlowLines(ctx, lines, {
+    ...options,
+    colors: {
+      shadow: "rgba(14, 6, 26, 0.85)",
+      shadowGlow: "rgba(8, 3, 18, 0.9)",
+      ambientShadow: "rgba(150, 80, 230, 0.42)",
+      ambientFill: "rgba(170, 100, 245, 0.2)",
+      haloShadow: "rgba(170, 110, 250, 0.9)",
+      haloFill: "#b57cf5",
+      coreShadow: "rgba(225, 200, 255, 0.9)",
+      coreFill: "#f6edff",
+      innerShadow: "rgba(60, 20, 110, 0.38)",
+      highlight: "rgba(240, 225, 255, 0.6)",
+    },
+  });
+}
+
+export function drawDaedricGlowLines(ctx, lines, options) {
+  return drawGlowLines(ctx, lines, {
+    ...options,
+    colors: {
+      shadow: "rgba(18, 2, 4, 0.9)",
+      shadowGlow: "rgba(10, 0, 2, 0.94)",
+      ambientShadow: "rgba(190, 20, 40, 0.5)",
+      ambientFill: "rgba(220, 30, 50, 0.22)",
+      haloShadow: "rgba(235, 50, 60, 0.95)",
+      haloFill: "#e0303c",
+      coreShadow: "rgba(255, 170, 160, 0.92)",
+      coreFill: "#ffe3de",
+      innerShadow: "rgba(100, 6, 16, 0.44)",
+      highlight: "rgba(255, 215, 205, 0.6)",
+    },
+  });
+}
+
 export const runeStyles = {
   engraved: drawEngravedLines,
   glow: drawGlowLines,
   elvishGlow: drawElvishGlowLines,
   mordorGlow: drawMordorGlowLines,
+  thebanGlow: drawThebanGlowLines,
+  daedricGlow: drawDaedricGlowLines,
 };
