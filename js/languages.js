@@ -106,7 +106,7 @@ export const languages = [
       fontFamily: '"Aurebesh", sans-serif',
       headerFontFamily: '"Audiowide", sans-serif',
       exportStyle: "glow",
-      exportBackground: "./img/aurebesh-export-bg.webp",
+      exportBackground: "./img/aurebesh-export.webp",
     },
     // Nur eine Variante -> das untere Karussell wird automatisch ausgeblendet
     variants: [aurebesh],
