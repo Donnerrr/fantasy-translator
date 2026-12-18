@@ -97,6 +97,7 @@ body[data-theme="aurebesh"] {
   --bg-overlay-bottom: rgba(10, 15, 20, 0.9);
   --bg-image: url("../img/aurebesh-bg.webp");
   --bg-mobile-image: url("../img/aurebesh-mobile-bg.webp");
+  --font-heading: "Futhark", serif;
 }
 
 * {
