@@ -518,7 +518,7 @@ main a:focus-visible {
 
 @font-face {
   font-family: "Theban";
-  src: url("../fonts/WhitchOfThebes.woff2") format("woff2");
+  src: url("../fonts/WitchOfThebes.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
