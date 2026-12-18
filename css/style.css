@@ -96,7 +96,7 @@ body[data-theme="aurebesh"] {
   --bg-overlay-top: rgba(13, 19, 26, 0.82);
   --bg-overlay-bottom: rgba(10, 15, 20, 0.9);
   --bg-image: url("../img/aurebesh-bg.webp");
-  --bg-mobile-image: url("../img/aurebesh-mobile-bg.webp");
+  --bg-mobile-image: url("../img/aurebesh-mobile.bg.webp");
   --font-output: "Aurebesh", sans-serif;
   --font-heading: "Audiowide", system-ui, sans-serif;
 }
