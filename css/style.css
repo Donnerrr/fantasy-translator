@@ -480,3 +480,5 @@ textarea::placeholder {
 .carousel--language .carousel-item[data-offset="0"] {
   color: var(--text-main);
 }
+
+.font-link-wrap { text-align: center; }
