@@ -97,7 +97,6 @@ body[data-theme="aurebesh"] {
   --bg-overlay-bottom: rgba(10, 15, 20, 0.9);
   --bg-image: url("../img/aurebesh-bg.webp");
   --bg-mobile-image: url("../img/aurebesh-mobile-bg.webp");
-  --font-heading: "Futhark", serif;
 }
 
 * {
@@ -519,7 +518,7 @@ main a:focus-visible {
 
 @font-face {
   font-family: "Theban";
-  src: url("../fonts/Whitch of Thebes.woff2") format("woff2");
+  src: url("../fonts/WhitchOfThebes.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;

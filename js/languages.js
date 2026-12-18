@@ -104,7 +104,7 @@ export const languages = [
     defaults: {
       theme: "aurebesh",
       fontFamily: '"Aurebesh", sans-serif',
-      headerFontFamily: '"Aurebesh", sans-serif',
+      headerFontFamily: '"CinzelDecorative", sans-serif',
       exportStyle: "glow",
       exportBackground: "./img/stone-bg.webp",
     },
